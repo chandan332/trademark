@@ -34,7 +34,7 @@
 </section>
 
 <!-- Application & Info Section -->
-<section class="py-8 md:py-20 px-8 bg-gray-50">
+<section class="py-8 md:py-20 px-8 bg-gray-50" id="trademark-form">
     <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12">
 
         <!-- Left Column: Application Form -->
@@ -65,7 +65,15 @@
 
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Mobile Number <span class="text-red-500">*</span></label>
-                    <input type="tel" name="phone" class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition" placeholder="XXXXX XXXXX" required>
+                    <input type="tel" name="phone" 
+                        class="w-full px-4 py-3 rounded-md bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition" 
+                        placeholder="XXXXX XXXXX" 
+                        required 
+                        pattern="[0-9]{10}" 
+                        maxlength="10" 
+                        title="Please enter exactly 10 digits."
+                        oninput="this.value = this.value.replace(/[^0-9]/g, ''); this.setCustomValidity('');" 
+                        oninvalid="this.setCustomValidity('Please enter exactly 10 digits.')">
                 </div>
 
                 <div>

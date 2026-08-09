@@ -6,8 +6,31 @@
 @section('content')
 <!-- Page Banner -->
 <section class="bg-[#0B1C3F] py-16 px-8 text-center">
-    <h1 class="text-4xl md:text-5xl font-bold text-white tracking-wide">About Us</h1>
-    <p class="text-gray-300 mt-4 text-sm max-w-2xl mx-auto">Learn more about our commitment to protecting your brand.</p>
+    <h1 class="text-4xl md:text-5xl font-bold text-white tracking-wide">About Trademark Apply</h1>
+    <p class="text-gray-300 mt-4 text-sm max-w-2xl mx-auto">Learn how Trademark Apply helps individuals and businesses protect their brands with professional trademark registration support in India.</p>
+</section>
+
+<section class="py-8 md:py-16 px-8 bg-white">
+    <div class="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-start">
+        <div>
+            <h2 class="text-3xl font-bold text-[#0B1C3F] mb-4">Trusted Trademark Support for Brands Across India</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                Trademark Apply is committed to making trademark registration simple, transparent, and accessible for startups, entrepreneurs, and established businesses.
+            </p>
+            <p class="text-gray-600 leading-relaxed">
+                From trademark search and filing to objection handling and renewal guidance, our team supports clients at every stage of the brand protection journey.
+            </p>
+        </div>
+        <div class="bg-orange-50 border border-orange-100 rounded-2xl p-6 shadow-sm">
+            <h3 class="text-xl font-bold text-[#0B1C3F] mb-3">What We Help With</h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+                <li>• Trademark registration for new and existing brands</li>
+                <li>• Expert guidance for brand name and logo protection</li>
+                <li>• Support for trademark objections and renewals</li>
+                <li>• Easy and professional service for Indian businesses</li>
+            </ul>
+        </div>
+    </div>
 </section>
 
 <!-- Welcome Content -->
@@ -66,11 +89,14 @@
     </div>
 </section>
 
-<!-- Bottom Tagline -->
+<!-- Bottom CTA -->
 <section class="py-16 px-8 bg-linear-to-r from-orange-500 to-yellow-500 text-center">
     <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-[#0B1C3F] mb-2">Trademarkapply</h2>
-        <p class="text-xl md:text-2xl text-white font-medium">Protecting Your Brand, Securing Your Identity.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0B1C3F] mb-2">Ready to Protect Your Brand?</h2>
+        <p class="text-xl md:text-2xl text-white font-medium mb-6">Speak to our team for trademark registration support tailored to your business.</p>
+        <a href="/contact" class="inline-flex items-center bg-[#0B1C3F] text-white px-8 py-4 rounded-full font-bold transition shadow-sm hover:bg-blue-900">
+            <span class="text-2xl mr-3">📩</span> Request a Free Consultation
+        </a>
     </div>
 </section>
 @endsection

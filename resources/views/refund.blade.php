@@ -7,7 +7,16 @@
     <!-- Page Banner -->
     <section class="bg-[#0B1C3F] py-4 md:py-16 px-8 text-center">
         <h1 class="text-4xl md:text-5xl font-bold text-white tracking-wide">Refund Policy</h1>
-        <p class="text-gray-300 mt-4 text-sm max-w-2xl mx-auto md:text-xl">Understanding our refund process and guidelines</p>
+        <p class="text-gray-300 mt-4 text-sm max-w-2xl mx-auto md:text-xl">Understand our refund process for trademark and copyright services before you request support.</p>
+    </section>
+
+    <section class="py-8 md:py-16 px-8 bg-white">
+        <div class="max-w-5xl mx-auto bg-orange-50 border border-orange-100 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-[#0B1C3F] mb-3">Clear Refund Guidelines</h2>
+            <p class="text-gray-600 leading-relaxed">
+                Trademark Apply reviews each refund request individually based on the service status, the information provided, and the applicable terms of the service purchased.
+            </p>
+        </div>
     </section>
 
     <!-- Refund Policy Content Section -->
@@ -85,6 +94,16 @@
                 </div>
 
             </div>
+        </div>
+    </section>
+
+    <section class="py-12 px-8 bg-white text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold text-[#0B1C3F] mb-3">Need Refund Assistance?</h2>
+            <p class="text-gray-600 mb-6">Contact us with your request details and we will review your refund query promptly.</p>
+            <a href="/contact" class="inline-flex items-center bg-[#0B1C3F] text-white px-8 py-4 rounded-full font-bold transition shadow-sm hover:bg-blue-900">
+                <span class="text-2xl mr-3">📩</span> Contact Us
+            </a>
         </div>
     </section>
 @endsection

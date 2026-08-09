@@ -34,7 +34,7 @@
 </section>
 
 <!-- Application & Info Section -->
-<section class="py-8 md:py-20 px-8 bg-gray-50">
+<section class="py-8 md:py-20 px-8 bg-gray-50" id="copyright-form">
     <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12">
         
         <!-- Left Column: Application Form -->

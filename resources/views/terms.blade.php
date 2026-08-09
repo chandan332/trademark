@@ -7,7 +7,16 @@
     <!-- Page Banner -->
     <section class="bg-[#0B1C3F] py-4 md:py-16 px-8 text-center">
         <h1 class="text-4xl md:text-5xl font-bold text-white tracking-wide">Terms & Conditions</h1>
-        <p class="text-gray-300 mt-4 text-sm max-w-2xl mx-auto md:text-xl">Please read them carefully before submitting any application</p>
+        <p class="text-gray-300 mt-4 text-sm max-w-2xl mx-auto md:text-xl">Please read these terms carefully before submitting a trademark or copyright service request through Trademark Apply.</p>
+    </section>
+
+    <section class="py-8 md:py-16 px-8 bg-white">
+        <div class="max-w-5xl mx-auto bg-orange-50 border border-orange-100 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-[#0B1C3F] mb-3">Using Our Services Responsibly</h2>
+            <p class="text-gray-600 leading-relaxed">
+                These terms explain how our trademark and copyright support services are provided, how client information is handled, and what to expect when submitting an application request.
+            </p>
+        </div>
     </section>
 
     <!-- Terms & Conditions Content Section -->
@@ -111,6 +120,16 @@
                 </div>
 
             </div>
+        </div>
+    </section>
+
+    <section class="py-12 px-8 bg-white text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold text-[#0B1C3F] mb-3">Questions About Our Terms?</h2>
+            <p class="text-gray-600 mb-6">Reach out to our team for guidance before using our services.</p>
+            <a href="/contact" class="inline-flex items-center bg-[#0B1C3F] text-white px-8 py-4 rounded-full font-bold transition shadow-sm hover:bg-blue-900">
+                <span class="text-2xl mr-3">📩</span> Contact Us
+            </a>
         </div>
     </section>
 @endsection

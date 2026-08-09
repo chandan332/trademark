@@ -43,9 +43,9 @@
             <ul class="flex flex-col lg:flex-row lg:space-x-6 space-y-4 lg:space-y-0 text-sm font-bold text-[#0B1C3F] uppercase items-center mb-6 lg:mb-0">
                 <li class="hover:text-orange-500 transition"><a href="/">Home</a></li>
                 <li class="hover:text-orange-500 transition"><a href="/about">About</a></li>
-                <li class="hover:text-orange-500 transition"><a href="/trademark">Trademark</a></li>
-                <li class="hover:text-orange-500 transition"><a href="/copyright">Copyright</a></li>
-                <li class="hover:text-orange-500 transition"><a href="/contact">Contact</a></li>
+                <li class="hover:text-orange-500 transition"><a href="/trademark#trademark-form">Trademark</a></li>
+                <li class="hover:text-orange-500 transition"><a href="/copyright#copyright-form">Copyright</a></li>
+                <li class="hover:text-orange-500 transition"><a href="/contact#contact-form">Contact</a></li>
             </ul>
 
             <!-- Call to Action -->
