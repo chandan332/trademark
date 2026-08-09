@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Refund Policy - Trademarkapply')
+@section('description', 'Review Trademark Apply’s refund policy for trademark and copyright services, including eligibility, timelines, and support for refund requests.')
 
 @section('content')
     <!-- Page Banner -->

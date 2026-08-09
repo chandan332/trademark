@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'About Us - Trademarkapply')
+@section('description', 'Learn about Trademark Apply’s expert trademark registration services in India for startups, businesses, and individuals protecting their brand identity.')
 
 @section('content')
 <!-- Page Banner -->

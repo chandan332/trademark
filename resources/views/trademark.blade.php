@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Trademark Registration')
+@section('description', 'Apply for trademark registration online in India for your brand name, logo, or slogan. Fast filing support, search, objections, and renewal services.')
 
 @section('content')
 <!-- Page Banner -->

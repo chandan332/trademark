@@ -51,6 +51,7 @@
             "@php -r \"is_dir('node_modules') || system('npm install --ignore-scripts');\"",
             "@php -r \"is_dir('vendor') || system('composer install --no-interaction');\"",
             "@php artisan migrate --force",
+            "@php artisan view:cache",
             "@composer run dev"
         ],
         "build": [

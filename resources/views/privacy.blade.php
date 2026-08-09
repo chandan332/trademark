@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Privacy Policy - Trademarkapply')
+@section('description', 'Read the Trademark Apply privacy policy for how your personal data is collected, used, and protected when you request trademark services online.')
 
 @section('content')
     <!-- Page Banner -->

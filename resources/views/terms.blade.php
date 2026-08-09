@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Terms & Conditions - Trademarkapply')
+@section('description', 'Read the Trademark Apply terms and conditions before using our trademark registration services in India.')
 
 @section('content')
     <!-- Page Banner -->

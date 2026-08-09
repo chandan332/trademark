@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Copyright Registration')
+@section('description', 'Register copyright online in India with expert support for literary, artistic, and creative works. Protect your original content with professional guidance.')
 
 @section('content')
 <!-- Page Banner -->

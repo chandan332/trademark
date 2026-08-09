@@ -1,9 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'Trademark Registration in India | Protect Your Brand Identity')
+@section('description', 'Trademark registration in India for brand names, logos, and businesses. Get expert trademark search, filing, objection handling, and renewal support online.')
 
 @section('content')
 <!-- Hero Section (Rice Bowl) -->
+ 
 <section class="relative bg-linear-to-b from-[#E6F0FA] to-white overflow-hidden py-8 md:py-20 px-8">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center relative z-10">
         
@@ -29,7 +31,7 @@
             <div class="w-64 h-64 md:w-96 md:h-96 bg-gray-300 rounded-full border-8 border-white shadow-2xl flex items-center justify-center text-gray-500">
                 <img src="{{ Vite::asset('resources/images/logo.jpeg') }}" alt="Rice Bowl" class="w-full h-full object-cover shadow-lg rounded-full">
             </div>
-            
+
             <!-- Floating Elements (Chopsticks, leaves, etc) -->
             <div class="absolute top-0 right-10 w-2 h-64 hidden md:block bg-gray-800 rotate-12 rounded"></div>
             <div class="absolute top-4 right-16 w-2 h-64 hidden md:block bg-gray-800 rotate-12 rounded"></div>

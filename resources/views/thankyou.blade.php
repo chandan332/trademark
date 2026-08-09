@@ -1,6 +1,24 @@
 @extends('layouts.app')
 
 @section('title', 'Thank You - Trademarkapply')
+@section('description', 'Your trademark registration inquiry was submitted successfully. Our team will contact you shortly for expert brand protection guidance.')
+
+@section('headscript')
+    <!-- Google tag (gtag.js) --> 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17374834660"></script> 
+    <script> 
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){
+            dataLayer.push(arguments);
+        } 
+        gtag('js', new Date()); 
+        gtag('config', 'AW-17374834660'); 
+    </script>
+    <!-- Event snippet for Submit lead form 1 (1) conversion page --> 
+    <script> gtag('event', 'conversion', {'send_to': 'AW-17374834660/rVEnCO2c2NMcEOTf-9xA'}); </script>
+    <!-- Event snippet for Submit lead form (7) conversion page --> 
+    <script> gtag('event', 'conversion', { 'send_to': 'AW-17374834660/v9C7CJCd-NYcEOTf-9xA', 'value': 1.0, 'currency': 'INR' }); </script>
+@endsection
 
 @section('content')
     <section class="py-12 md:py-32 px-8 bg-gray-50 min-h-[70vh] flex items-center justify-center">
@@ -28,7 +46,9 @@
 
         </div>
     </section>
+@endsection
 
+@section('bodyscript')
     <!-- Countdown JavaScript -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {

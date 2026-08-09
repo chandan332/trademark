@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Contact Us - Trademarkapply')
+@section('description', 'Contact Trademark Apply for trademark registration help in India. Get expert guidance for brand name, logo, and business trademark filing and support.')
 
 @section('content')
 <!-- Page Banner -->
