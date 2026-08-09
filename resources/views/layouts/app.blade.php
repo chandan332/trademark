@@ -6,11 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/jpeg" href="{{ Vite::asset('resources/images/logo.jpeg') }}">
-    <title>@yield('title', 'Trademark Registration Online in India | Brand & Logo Registration | Trademark Apply')</title>
-    <meta name="title" content="Trademark Registration Online in India | Brand & Logo Registration">
-    <meta name="description" content="@yield('description', 'Register your brand name, logo, or business trademark online in India. Expert trademark filing, government registration, trademark search, objection handling, and renewal services at affordable prices.')">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <title>@yield('title', 'Trademark Registration Online in India | Register Brand Name, Logo & Business Name')</title>
+    <meta name="title" content="Trademark Registration Online in India | Register Brand Name, Logo & Business Name">
+    <meta name="description" content="@yield('description', 'Register your brand name, logo, slogan, or business trademark online in India with expert trademark filing, search, objection handling, and renewal services.')">
+    <meta name="keywords" content="@yield('keywords', 'trademark registration online india, register trademark, brand name registration, logo registration, trademark filing, trademark search, objection handling, renewal services')">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="author" content="Trademark Apply">
+    <meta name="geo.region" content="IN">
+    <meta name="geo.country" content="India">
+    <meta name="language" content="en-IN">
 
     <!-- Canonical -->
     <link rel="canonical" href="{{ url()->current() }}">
@@ -23,6 +27,9 @@
     <meta property="og:site_name" content="Trademark Apply">
     <meta property="og:image" content="{{ Vite::asset('resources/images/logo.jpeg') }}">
     <meta property="og:image:alt" content="Trademark Apply Logo">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:locale" content="en_IN">
 
     <!-- Twitter -->
@@ -38,6 +45,15 @@
 
     <!-- Include Tailwind via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- Google Ads / Conversion Tracking -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17374834660"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'AW-17374834660');
+    </script>
 
     @yield('headscript')
     
@@ -86,24 +102,36 @@
    <script type="application/ld+json">
     {
       "@@context": "https://schema.org",
-      "@@type": "LegalService",
+      "@@type": "LocalBusiness",
       "name": "Trademark Apply",
       "url": "https://trademarkapply.in",
       "logo": "{{ Vite::asset('resources/images/logo.jpeg') }}",
-      "description": "Trademark registration services in India for brand names, logos and businesses.",
-      "areaServed": "India",
-      "serviceType": "Trademark Registration",
+      "image": "{{ Vite::asset('resources/images/logo.jpeg') }}",
+      "description": "Professional trademark registration, trademark search, objection handling, and renewal services for businesses and individuals in India.",
       "telephone": "+917605890360",
-       "areaServed": {
-            "@@type": "Country",
-            "name": "India"
-        },
-        "serviceType": "Trademark Registration",
-        "priceRange": "₹₹",
-        "address": {
-            "@@type": "PostalAddress",
-            "addressCountry": "IN"
-        }
+      "priceRange": "₹₹",
+      "areaServed": {
+        "@@type": "Country",
+        "name": "India"
+      },
+      "serviceType": [
+        "Trademark Registration",
+        "Trademark Search",
+        "Objection Handling",
+        "Renewal Services"
+      ],
+      "address": {
+        "@@type": "PostalAddress",
+        "streetAddress": "8/5 Mominpore Road",
+        "addressLocality": "Kolkata",
+        "addressRegion": "West Bengal",
+        "postalCode": "700023",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://www.facebook.com/",
+        "https://www.instagram.com/"
+      ]
     }
     </script>
 </body>

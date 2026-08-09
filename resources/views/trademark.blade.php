@@ -6,8 +6,31 @@
 @section('content')
 <!-- Page Banner -->
 <section class="bg-[#0B1C3F] py-4 md:py-16 px-8 text-center">
-    <h1 class="text-4xl md:text-5xl font-bold text-white tracking-wide">Trademark Registration</h1>
-    <p class="text-gray-300 mt-4 text-sm max-w-2xl mx-auto md:text-xl">Protect Your Brand Today</p>
+    <h1 class="text-4xl md:text-5xl font-bold text-white tracking-wide">Trademark Registration in India</h1>
+    <p class="text-gray-300 mt-4 text-sm max-w-2xl mx-auto md:text-xl">Protect your brand name, logo, slogan, and business identity with expert trademark filing support in India.</p>
+</section>
+
+<section class="py-8 md:py-16 px-8 bg-white">
+    <div class="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-start">
+        <div>
+            <h2 class="text-3xl font-bold text-[#0B1C3F] mb-4">Trademark Registration Made Simple</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                Registering a trademark helps protect your business name, logo, and brand identity from misuse. Our team assists you with trademark search, filing, objection support, and renewal guidance so you can secure your brand confidently.
+            </p>
+            <p class="text-gray-600 leading-relaxed">
+                Whether you are a startup, freelancer, or established company, trademark registration online in India can strengthen your market presence and improve brand trust.
+            </p>
+        </div>
+        <div class="bg-orange-50 border border-orange-100 rounded-2xl p-6 shadow-sm">
+            <h3 class="text-xl font-bold text-[#0B1C3F] mb-3">Why Choose Trademark Apply?</h3>
+            <ul class="space-y-2 text-sm text-gray-700">
+                <li>• Fast and easy trademark registration support</li>
+                <li>• Expert assistance for trademark search and filing</li>
+                <li>• Guidance for objections and renewal services</li>
+                <li>• Dedicated support for businesses across India</li>
+            </ul>
+        </div>
+    </div>
 </section>
 
 <!-- Application & Info Section -->
@@ -151,20 +174,76 @@
     </div>
 </section>
 
+<!-- FAQ Section -->
+<section class="py-16 px-8 bg-gray-50">
+    <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-[#0B1C3F] mb-8 text-center">Frequently Asked Questions About Trademark Registration</h2>
+        <div class="space-y-4">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                <h3 class="font-semibold text-[#0B1C3F] mb-2">How long does trademark registration take in India?</h3>
+                <p class="text-gray-600 text-sm">The process can take several months depending on examination, objections, and the nature of the mark.</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                <h3 class="font-semibold text-[#0B1C3F] mb-2">Can I register a logo or brand name?</h3>
+                <p class="text-gray-600 text-sm">Yes, both logos and brand names can be protected through trademark registration when they are distinctive and eligible.</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                <h3 class="font-semibold text-[#0B1C3F] mb-2">Do I need a trademark search before filing?</h3>
+                <p class="text-gray-600 text-sm">A trademark search is highly recommended to reduce the risk of conflict and improve your chances of successful registration.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Bottom Help Section -->
 <section class="py-16 px-8 bg-white text-center">
     <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-[#0B1C3F] mb-4">Need Help?</h2>
-        <p class="text-gray-600 mb-8 text-lg">Have questions before applying? Contact our support team for guidance.</p>
+        <h2 class="text-3xl font-bold text-[#0B1C3F] mb-4">Need Help With Your Trademark Application?</h2>
+        <p class="text-gray-600 mb-8 text-lg">Start your trademark registration journey with expert support. Our team can guide you from search to filing and renewal.</p>
 
         <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+            <a href="/contact" class="flex items-center bg-[#0B1C3F] text-white px-8 py-4 rounded-full font-bold transition shadow-sm hover:bg-blue-900">
+                <span class="text-2xl mr-3">📩</span> Request a Free Consultation
+            </a>
             <a href="tel:+917605890360" class="flex items-center bg-gray-50 border border-gray-200 hover:border-orange-500 text-gray-800 hover:text-orange-500 px-8 py-4 rounded-full font-bold transition shadow-sm">
                 <span class="text-2xl mr-3">📞</span> +91 76058 90360
-            </a>
-            <a href="mailto:info@trademarkapply.in" class="flex items-center bg-gray-50 border border-gray-200 hover:border-orange-500 text-gray-800 hover:text-orange-500 px-8 py-4 rounded-full font-bold transition shadow-sm">
-                <span class="text-2xl mr-3">📧</span> info@trademarkapply.in
             </a>
         </div>
     </div>
 </section>
+@endsection
+
+@section('bodyscript')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@@type": "Question",
+      "name": "How long does trademark registration take in India?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "The process can take several months depending on examination, objections, and the nature of the mark."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Can I register a logo or brand name?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Yes, both logos and brand names can be protected through trademark registration when they are distinctive and eligible."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Do I need a trademark search before filing?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "A trademark search is highly recommended to reduce the risk of conflict and improve your chances of successful registration."
+      }
+    }
+  ]
+}
+</script>
 @endsection

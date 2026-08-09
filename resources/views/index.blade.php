@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Trademark Registration in India | Protect Your Brand Identity')
-@section('description', 'Trademark registration in India for brand names, logos, and businesses. Get expert trademark search, filing, objection handling, and renewal support online.')
+@section('title', 'Trademark Registration Online in India | Register Brand Name, Logo & Business Name')
+@section('description', 'Register your brand name, logo, slogan, or business trademark online in India with expert trademark search, filing, objection handling, and renewal support.')
 
 @section('content')
 <!-- Hero Section (Rice Bowl) -->
