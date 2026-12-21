@@ -14,6 +14,7 @@ Route::view('/terms', 'terms');
 Route::view('/privacy', 'privacy');
 Route::view('/refund', 'refund');
 Route::view('/thank-you', 'thankyou')->name('thankyou');
+Route::view('/gst-registration', 'gst')->name('gst.registration');
 
 Route::post('/lead', [LeadController::class, 'store']);
 
@@ -29,6 +30,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // Lead CRUD
     Route::post('/leads', [AdminController::class, 'store'])->name('leads.store');
     Route::put('/leads/{lead}', [AdminController::class, 'update'])->name('leads.update');
+    Route::patch('/leads/{lead}/toggle-status', [AdminController::class, 'toggleContactStatus'])->name('leads.toggle');
     Route::delete('/leads/{lead}', [AdminController::class, 'destroy'])->name('leads.destroy');
 
     // User (Admin) CRUD

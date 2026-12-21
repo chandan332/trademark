@@ -17,7 +17,8 @@ class AdminController extends Controller
         // Summary Metrics
         $totalLeads = Lead::count();
         $todayLeads = Lead::whereDate('created_at', today())->count();
-        
+        $pendingLeads = Lead::where('is_contacted', false)->count();
+
         // Chart Data 1: Leads by State (Top 5)
         $leadsByState = Lead::select('state', DB::raw('count(*) as total'))
             ->groupBy('state')
@@ -39,7 +40,13 @@ class AdminController extends Controller
         $users = User::latest()->get();
 
         return view('admin.dashboard', compact(
-            'totalLeads', 'todayLeads', 'leadsByState', 'leadsByDate', 'leads', 'users'
+            'totalLeads',
+            'todayLeads',
+            'pendingLeads',
+            'leadsByState',
+            'leadsByDate',
+            'leads',
+            'users'
         ));
     }
 
@@ -67,6 +74,15 @@ class AdminController extends Controller
 
         $lead->update($validated);
         return back()->with('success', 'Lead updated successfully!');
+    }
+
+    public function toggleContactStatus(Lead $lead)
+    {
+        $lead->update([
+            'is_contacted' => !$lead->is_contacted
+        ]);
+
+        return back()->with('success', 'Lead status updated successfully!');
     }
 
     // 4. Delete Lead

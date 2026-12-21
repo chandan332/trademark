@@ -1,85 +1,60 @@
-<footer class="bg-white border-t border-gray-200 mt-10">
-    <!-- Footer CTA Bar -->
-    <div class="bg-[#0B1C3F] py-6 px-8 flex flex-col sm:flex-row justify-between items-center">
-        <div class="text-white flex items-center space-x-4 mb-4 sm:mb-0">
-            <div class="bg-yellow-500 p-2 rounded-full text-[#0B1C3F]">✓</div>
-            <div>
-                <h4 class="font-bold text-lg">READY TO PROTECT YOUR BRAND?</h4>
-                <p class="text-sm text-gray-300">Take the first step towards securing your brand identity today.</p>
-            </div>
-        </div>
-        <button class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-md font-bold shadow-lg transition duration-300">
-            APPLY NOW ➔
-        </button>
-    </div>
-
-    <!-- Main Footer Links -->
-    <div class="py-12 px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Brand Column -->
+<footer class="bg-ink text-white/80">
+    <div class="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-            <div class="flex items-center space-x-2 mb-4">
-                <h2 class="text-2xl font-bold text-[#0B1C3F]">TA</h2>
-                <div class="leading-tight">
-                    <p class="text-[#0B1C3F] font-bold text-xs">Trademarkapply</p>
-                </div>
-            </div>
-            <p class="text-xs text-gray-500 mb-4 leading-relaxed">
-                Your trusted partner for Trademark, Copyright, Patent, Company Registration and more legal services.
+            <p class="font-display text-xl font-bold text-white">Trademarkapply</p>
+            <p class="mt-3 max-w-xs text-[0.9375rem] leading-relaxed">
+                Help with trademark, copyright and GST registration for businesses across India, from our office in Kolkata.
             </p>
-            <div class="flex space-x-3">
-                <!-- Social Icons Placeholders -->
-                <div class="w-8 h-8 bg-gray-200 rounded-full cursor-pointer hover:bg-gray-300 transition"></div>
-                <div class="w-8 h-8 bg-gray-200 rounded-full cursor-pointer hover:bg-gray-300 transition"></div>
-                <div class="w-8 h-8 bg-gray-200 rounded-full cursor-pointer hover:bg-gray-300 transition"></div>
-            </div>
+            <a href="/trademark#trademark-form" class="btn btn-action mt-6">Start a trademark application</a>
         </div>
 
-        <!-- Links (Combined into one column) -->
         <div>
-            <h4 class="font-bold text-[#0B1C3F] mb-4">QUICK LINKS</h4>
-            <ul class="space-y-2 text-sm text-gray-600 grid grid-cols-2 gap-x-4">
-                <li><a href="/" class="hover:text-orange-500 transition">Home</a></li>
-                <li><a href="/about" class="hover:text-orange-500 transition">About</a></li>
-                <li><a href="/trademark" class="hover:text-orange-500 transition">Trademark</a></li>
-                <li><a href="/copyright" class="hover:text-orange-500 transition">Copyright</a></li>
-                <li><a href="/contact" class="hover:text-orange-500 transition">Contact Us</a></li>
-                <li><a href="/privacy" class="hover:text-orange-500 transition">Privacy Policy</a></li>
-                <li><a href="/terms" class="hover:text-orange-500 transition">Terms & Conditions</a></li>
-                <li class="col-span-2"><a href="/refund" class="hover:text-orange-500 transition">Refund Policy</a></li>
+            <p class="font-semibold text-white">Services and company</p>
+            <ul class="mt-4 space-y-2.5 text-[0.9375rem]">
+                <li><a href="/trademark" class="hover:text-white">Trademark registration</a></li>
+                <li><a href="/copyright" class="hover:text-white">Copyright registration</a></li>
+                <li><a href="/gst-registration" class="hover:text-white">GST registration</a></li>
+                <li><a href="/about" class="hover:text-white">About us</a></li>
+                <li><a href="/contact" class="hover:text-white">Contact</a></li>
             </ul>
         </div>
 
-        <!-- Contact Us -->
         <div>
-            <h4 class="font-bold text-[#0B1C3F] mb-4">CONTACT US</h4>
-            <ul class="space-y-3 text-sm text-gray-600">
-                <li class="flex items-start">
-                    <span class="mr-2 text-orange-500">📍</span>
-                    8/5 mominpore road kolkata
+            <p class="font-semibold text-white">Reach us</p>
+            <ul class="mt-4 space-y-3 text-[0.9375rem]">
+                <li class="flex gap-3">
+                    <i class="fa-solid fa-location-dot mt-1 w-4 text-saffron" aria-hidden="true"></i>
+                    <span>8/5 Mominpore Road, Kolkata 700023</span>
                 </li>
-                <li class="flex items-start">
-                    <span class="mr-2 text-orange-500">📞</span>
-                    <a href="tel:+917605890360" class="hover:text-orange-500 transition">+91 7605890360</a>
+                <li class="flex gap-3">
+                    <i class="fa-solid fa-phone mt-1 w-4 text-saffron" aria-hidden="true"></i>
+                    <a href="tel:+917605890360" class="hover:text-white">+91 76058 90360</a>
                 </li>
-                <li class="flex items-start">
-                    <span class="mr-2 text-orange-500">📧</span>
-                    <a href="mailto:info@trademarkapply.in" class="hover:text-orange-500 transition">info@trademarkapply.in</a>
+                <li class="flex gap-3">
+                    <i class="fa-solid fa-envelope mt-1 w-4 text-saffron" aria-hidden="true"></i>
+                    <a href="mailto:info@trademarkapply.in" class="hover:text-white">info@trademarkapply.in</a>
                 </li>
-                <li class="flex items-start">
-                    <span class="mr-2 text-orange-500">🕒</span>
-                    Monday – Saturday | 11:00 AM – 8:00 PM
+                <li class="flex gap-3">
+                    <i class="fa-regular fa-clock mt-1 w-4 text-saffron" aria-hidden="true"></i>
+                    <span>Monday to Saturday, 11:00 AM to 8:00 PM</span>
                 </li>
             </ul>
         </div>
     </div>
 
-    <!-- Disclaimer & Copyright -->
-    <div class="bg-gray-100 py-6 px-8 flex flex-col items-center justify-center text-center">
-        <p class="text-xs text-gray-500 max-w-4xl mb-4 leading-relaxed">
-            <span class="font-bold text-gray-700">Disclaimer:</span> We are a private legal consultancy and are not affiliated with any government authority. This website is operated by tradmark apply.in  an independent consultancy. We do not represent any government agency, and the forms provided on this website are for assistance purposes only, not for legal representation.
-        </p>
-        <p class="text-xs text-gray-500 font-semibold border-t border-gray-300 pt-4 w-full max-w-4xl">
-            © 2026 Trademarkapply. All Rights Reserved.
-        </p>
+    <div class="border-t border-white/15">
+        <div class="wrap py-8 text-sm leading-relaxed text-white/60">
+            <p class="max-w-4xl">
+                <span class="font-semibold text-white/85">Disclaimer:</span> We are a private legal consultancy and are not affiliated with any government authority. This website is operated by trademarkapply.in, an independent consultancy. We do not represent any government agency, and the forms on this website are for assistance only, not legal representation.
+            </p>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p>© {{ date('Y') }} Trademarkapply. All rights reserved.</p>
+                <ul class="flex flex-wrap gap-x-6 gap-y-2">
+                    <li><a href="/privacy" class="hover:text-white">Privacy policy</a></li>
+                    <li><a href="/terms" class="hover:text-white">Terms and conditions</a></li>
+                    <li><a href="/refund" class="hover:text-white">Refund policy</a></li>
+                </ul>
+            </div>
+        </div>
     </div>
 </footer>

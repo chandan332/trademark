@@ -41,9 +41,10 @@
     <meta name="twitter:site" content="@TrademarkApply">
 
     <!-- Theme -->
-    <meta name="theme-color" content="#0d6efd">
+    <meta name="theme-color" content="#16205A">
 
-    <!-- Include Tailwind via Vite -->
+    <!-- Fonts and styles via Vite -->
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Google Ads / Conversion Tracking -->
@@ -59,44 +60,31 @@
     
 </head>
 
-<body class="font-sans antialiased text-gray-900 bg-white">
+<body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold">Skip to content</a>
 
-    <!-- Include the common header -->
     @include('partials.header')
 
-    <!-- Main Content Area -->
-    <main class="min-h-screen">
+    <main id="main" class="min-h-[60vh]">
         @yield('content')
     </main>
 
-    <!-- Include the common footer -->
     @include('partials.footer')
 
-    <!-- Floating Contact Buttons -->
-    <div class="fixed bottom-6 right-6 flex flex-col gap-4 z-50">
-
-        <!-- WhatsApp Icon -->
+    <!-- Quick contact -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
         <a href="https://wa.me/917605890360" target="_blank" rel="noopener noreferrer nofollow"
-            class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-xl hover:bg-[#20bd5a] hover:-translate-y-1 transition duration-300 group">
-            <!-- Tooltip -->
-            <span class="absolute right-16 bg-gray-800 text-white text-xs px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                Chat on WhatsApp
-            </span>
-            <i class="fa-brands fa-whatsapp text-3xl"></i>
+            class="flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink/20 transition-transform hover:scale-105"
+            aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp text-[1.75rem]" aria-hidden="true"></i>
         </a>
-
-        <!-- Phone Icon -->
         <a href="tel:+917605890360"
-            class="w-14 h-14 bg-[#0B1C3F] text-white rounded-full flex items-center justify-center shadow-xl hover:bg-orange-500 hover:-translate-y-1 transition duration-300 group">
-            <!-- Tooltip -->
-            <span class="absolute right-16 bg-gray-800 text-white text-xs px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                Call Us
-            </span>
-            <i class="fa-solid fa-phone text-xl"></i>
+            class="flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-ink text-white ring-2 ring-white shadow-lg shadow-ink/20 transition-transform hover:scale-105"
+            aria-label="Call +91 76058 90360" title="Call us">
+            <i class="fa-solid fa-phone text-lg" aria-hidden="true"></i>
         </a>
-
     </div>
-    
+
     @yield('bodyscript')
     
    <script type="application/ld+json">

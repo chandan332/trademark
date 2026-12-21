@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('leads', function (Blueprint $table) {
             $table->uuid('id')->primary();
+            $table->string('category', 50);
             $table->string('name');
-            $table->string('phone');
+            $table->string('phone', 10);
             $table->string('state');
+            $table->boolean('is_contacted')->default(false)->after('state');
             $table->timestamps();
         });
     }

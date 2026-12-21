@@ -15,5 +15,7 @@ class Lead extends Model
         'name',
         'phone',
         'state',
+        'category',
+        'is_contacted',
     ];
 }

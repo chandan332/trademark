@@ -1,344 +1,376 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Admin Dashboard - Trademarkapply')
 
-@section('content')
-<!-- Include Chart.js CDN -->
+@section('headscript')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+@endsection
 
-<div class="bg-gray-100 min-h-screen py-10 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto space-y-8">
-        
-        <!-- Header & Add Button -->
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-[#0B1C3F] p-6 rounded-2xl shadow-lg text-white">
-            <div>
-                <h1 class="text-2xl md:text-3xl font-bold">Admin Analytics & CRM</h1>
-                <p class="text-gray-300 text-sm mt-1">Manage form submissions and track website performance</p>
-            </div>
-            <button onclick="openModal('createModal')" class="mt-4 sm:mt-0 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2.5 rounded-lg shadow transition flex items-center gap-2">
-                <i class="fa-solid fa-plus"></i> Add New Lead
-            </button>
-            <!-- Logout Form Button -->
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2.5 rounded-lg shadow transition flex items-center gap-2 text-sm">
-                    <i class="fa-solid fa-right-from-bracket"></i> Logout
-                </button>
-            </form>
+@php
+    $categoryLabel = function ($category) {
+        if (empty($category)) {
+            return 'Not set';
+        }
+        return ucfirst(strtolower(str_replace('_', ' ', $category)));
+    };
+@endphp
+
+@section('content')
+<div class="wrap max-w-7xl space-y-8 py-8 md:py-10">
+
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="t-section">Leads</h1>
+            <p class="mt-1 muted">Form submissions from the website, newest first.</p>
         </div>
+        <button type="button" onclick="openModal('createModal')" class="btn btn-action">
+            <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i> Add lead
+        </button>
+    </div>
 
-        <!-- Alert Messages -->
-        @if(session('success'))
-            <div class="p-4 bg-green-100 border-l-4 border-green-500 text-green-700 font-medium rounded shadow-sm">
-                <i class="fa-solid fa-circle-check mr-2"></i> {{ session('success') }}
-            </div>
-        @endif
-        @if(session('error'))
-            <div class="p-4 bg-red-100 border-l-4 border-red-500 text-red-700 font-medium rounded shadow-sm">
-                <i class="fa-solid fa-triangle-exclamation mr-2"></i> {{ session('error') }}
-            </div>
-        @endif
-
-        <!-- Metric Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 flex items-center justify-between">
-                <div>
-                    <p class="text-gray-500 text-sm font-semibold uppercase">Total Submissions</p>
-                    <h3 class="text-3xl font-bold text-[#0B1C3F] mt-1">{{ $totalLeads }}</h3>
-                </div>
-                <div class="w-14 h-14 bg-blue-50 text-[#0B1C3F] rounded-full flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-users"></i>
-                </div>
-            </div>
-
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 flex items-center justify-between">
-                <div>
-                    <p class="text-gray-500 text-sm font-semibold uppercase">Today's Leads</p>
-                    <h3 class="text-3xl font-bold text-orange-500 mt-1">{{ $todayLeads }}</h3>
-                </div>
-                <div class="w-14 h-14 bg-orange-50 text-orange-500 rounded-full flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-calendar-day"></i>
-                </div>
-            </div>
-
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 flex items-center justify-between">
-                <div>
-                    <p class="text-gray-500 text-sm font-semibold uppercase">Conversion Status</p>
-                    <h3 class="text-3xl font-bold text-green-600 mt-1">Active</h3>
-                </div>
-                <div class="w-14 h-14 bg-green-50 text-green-600 rounded-full flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-chart-line"></i>
-                </div>
-            </div>
+    @if(session('success'))
+        <div class="flex items-center gap-3 rounded-lg border border-seal/30 bg-seal-wash p-4 text-seal" role="status">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ session('success') }}
         </div>
-
-        <!-- Charts Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Line Chart: Submissions Over Time -->
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h3 class="text-lg font-bold text-[#0B1C3F] mb-4"><i class="fa-solid fa-arrow-trend-up text-orange-500 mr-2"></i>Submissions (Last 7 Days)</h3>
-                <canvas id="dateChart" class="max-h-[300px]"></canvas>
-            </div>
-
-            <!-- Doughnut Chart: Top States -->
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h3 class="text-lg font-bold text-[#0B1C3F] mb-4"><i class="fa-solid fa-map-location-dot text-orange-500 mr-2"></i>Top Performing States</h3>
-                <canvas id="stateChart" class="max-h-[300px]"></canvas>
-            </div>
+    @endif
+    @if(session('error'))
+        <div class="flex items-center gap-3 rounded-lg border border-alert/30 bg-alert-wash p-4 text-alert" role="alert">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ session('error') }}
         </div>
+    @endif
 
-        <!-- Leads Data Table (CRUD) -->
-        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
-            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
-                <h3 class="text-lg font-bold text-[#0B1C3F]"><i class="fa-solid fa-table-list text-orange-500 mr-2"></i>Recent Form Submissions</h3>
-                <span class="text-sm text-gray-500">Showing latest records</span>
-            </div>
+    {{-- Key numbers --}}
+    <dl class="panel grid divide-y divide-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div class="p-6">
+            <dt class="text-[0.9375rem] text-ink-soft">All submissions</dt>
+            <dd class="mt-2 font-display text-4xl font-bold text-ink">{{ number_format($totalLeads) }}</dd>
+        </div>
+        <div class="p-6">
+            <dt class="text-[0.9375rem] text-ink-soft">Received today</dt>
+            <dd class="mt-2 font-display text-4xl font-bold text-ink">{{ number_format($todayLeads) }}</dd>
+        </div>
+        <div class="p-6">
+            <dt class="text-[0.9375rem] text-ink-soft">Waiting for a call</dt>
+            <dd class="mt-2 font-display text-4xl font-bold {{ $pendingLeads > 0 ? 'text-saffron-deep' : 'text-seal' }}">{{ number_format($pendingLeads) }}</dd>
+        </div>
+    </dl>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-gray-50 text-gray-600 uppercase text-xs font-semibold">
-                            <th class="p-4 border-b">ID</th>
-                            <th class="p-4 border-b">Applicant Name</th>
-                            <th class="p-4 border-b">Phone Number</th>
-                            <th class="p-4 border-b">State</th>
-                            <th class="p-4 border-b">Submitted On</th>
-                            <th class="p-4 border-b text-center">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
-                        @forelse($leads as $lead)
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="p-4 font-medium text-gray-500">#{{ $lead->id }}</td>
-                                <td class="p-4 font-bold text-[#0B1C3F]">{{ $lead->name }}</td>
-                                <td class="p-4"><a href="tel:{{ $lead->phone }}" class="text-blue-600 hover:underline">{{ $lead->phone }}</a></td>
-                                <td class="p-4"><span class="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-md text-xs font-medium">{{ $lead->state }}</span></td>
-                                <td class="p-4 text-gray-500">{{ $lead->created_at->format('d M, Y - h:i A') }}</td>
-                                <td class="p-4 flex justify-center gap-3">
-                                    <!-- Edit Button -->
-                                    <button onclick="openEditModal('{{ $lead->id }}', '{{ addslashes($lead->name) }}', '{{ $lead->phone }}', '{{ addslashes($lead->state) }}')" class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition flex items-center justify-center" title="Edit">
-                                        <i class="fa-solid fa-pen text-xs"></i>
+    {{-- Charts --}}
+    <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <section class="panel p-6">
+            <h2 class="t-sub">Submissions, last 7 days</h2>
+            @if($leadsByDate->isEmpty())
+                <p class="mt-6 rounded-lg bg-paper p-6 text-center muted">No submissions in the last 7 days. New leads will show here as they arrive.</p>
+            @else
+                <div class="relative mt-4 h-72"><canvas id="dateChart" aria-label="Submissions per day over the last 7 days" role="img"></canvas></div>
+            @endif
+        </section>
+        <section class="panel p-6">
+            <h2 class="t-sub">Top states</h2>
+            @if($leadsByState->isEmpty())
+                <p class="mt-6 rounded-lg bg-paper p-6 text-center muted">No submissions yet, so there are no states to compare.</p>
+            @else
+                <div class="relative mt-4 h-72"><canvas id="stateChart" aria-label="Share of submissions by state, top 5" role="img"></canvas></div>
+            @endif
+        </section>
+    </div>
+
+    {{-- Leads table --}}
+    <section class="panel overflow-hidden">
+        <div class="flex items-center justify-between gap-4 border-b border-rule p-5">
+            <h2 class="t-sub">Recent submissions</h2>
+            <span class="text-sm text-ink-soft">{{ $leads->total() }} in total</span>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Applicant</th>
+                        <th scope="col">Service</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col">State</th>
+                        <th scope="col">Received</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($leads as $lead)
+                        <tr>
+                            <td class="font-semibold text-ink">{{ $lead->name }}</td>
+                            <td class="text-ink-soft">{{ $categoryLabel($lead->category) }}</td>
+                            <td><a href="tel:{{ $lead->phone }}" class="link whitespace-nowrap">{{ $lead->phone }}</a></td>
+                            <td class="text-ink-soft">{{ $lead->state }}</td>
+                            <td class="whitespace-nowrap text-ink-soft">{{ $lead->created_at->format('d M Y, h:i A') }}</td>
+                            <td>
+                                <form action="{{ route('admin.leads.toggle', $lead->id) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit"
+                                        title="{{ $lead->is_contacted ? 'Mark as not called' : 'Mark as called' }}"
+                                        class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold transition-colors {{ $lead->is_contacted ? 'bg-seal-wash text-seal hover:bg-seal/20' : 'bg-saffron-wash text-saffron-deep hover:bg-saffron/30' }}">
+                                        @if($lead->is_contacted)
+                                            <i class="fa-solid fa-check text-xs" aria-hidden="true"></i> Called
+                                        @else
+                                            <i class="fa-regular fa-clock text-xs" aria-hidden="true"></i> Not called yet
+                                        @endif
                                     </button>
-                                    
-                                    <!-- Delete Button -->
-                                    <form action="{{ route('admin.leads.destroy', $lead->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this lead?');">
+                                </form>
+                            </td>
+                            <td>
+                                <div class="flex justify-end gap-2">
+                                    <button type="button"
+                                        onclick="openEditModal(@js($lead->id), @js($lead->name), @js($lead->phone), @js($lead->state))"
+                                        class="icon-btn" title="Edit lead" aria-label="Edit {{ $lead->name }}">
+                                        <i class="fa-solid fa-pen text-xs" aria-hidden="true"></i>
+                                    </button>
+                                    <form action="{{ route('admin.leads.destroy', $lead->id) }}" method="POST" onsubmit="return confirm('Delete this lead? This cannot be undone.');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="w-8 h-8 bg-red-50 text-red-600 rounded-lg hover:bg-red-600 hover:text-white transition flex items-center justify-center" title="Delete">
-                                            <i class="fa-solid fa-trash text-xs"></i>
+                                        <button type="submit" class="icon-btn icon-btn-danger" title="Delete lead" aria-label="Delete {{ $lead->name }}">
+                                            <i class="fa-solid fa-trash text-xs" aria-hidden="true"></i>
                                         </button>
                                     </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="p-8 text-center text-gray-400 font-medium">No applications found in the database yet.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Pagination Links -->
-            <div class="p-4 bg-gray-50 border-t border-gray-100">
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="py-12 text-center">
+                                <p class="font-semibold text-ink">No submissions yet</p>
+                                <p class="mt-1 muted">Leads from the website forms appear here. You can also add one by hand.</p>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        @if($leads->hasPages())
+            <div class="border-t border-rule bg-paper p-4">
                 {{ $leads->links() }}
             </div>
-        </div>
+        @endif
+    </section>
 
-        <!-- Admin Users Management Section -->
-        <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden mt-8">
-            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
-                <div>
-                    <h3 class="text-lg font-bold text-[#0B1C3F]"><i class="fa-solid fa-user-shield text-orange-500 mr-2"></i>Admin Access Management</h3>
-                    <p class="text-xs text-gray-500 mt-0.5">Users listed here have full access to this dashboard and database</p>
-                </div>
-                <button onclick="openModal('createUserModal')" class="bg-[#0B1C3F] hover:bg-blue-900 text-white font-semibold px-4 py-2 rounded-lg text-sm transition flex items-center gap-2">
-                    <i class="fa-solid fa-user-plus"></i> Add New Admin
-                </button>
+    {{-- Admin users --}}
+    <section class="panel overflow-hidden">
+        <div class="flex flex-col gap-3 border-b border-rule p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h2 class="t-sub">Admin accounts</h2>
+                <p class="mt-0.5 text-sm text-ink-soft">Everyone listed here can sign in and manage all leads.</p>
             </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-gray-50 text-gray-600 uppercase text-xs font-semibold">
-                            <th class="p-4 border-b">ID</th>
-                            <th class="p-4 border-b">Admin Name</th>
-                            <th class="p-4 border-b">Email Address</th>
-                            <th class="p-4 border-b">Created On</th>
-                            <th class="p-4 border-b text-center">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
-                        @foreach($users as $user)
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="p-4 font-medium text-gray-500">#{{ $user->id }}</td>
-                                <td class="p-4 font-bold text-[#0B1C3F]">
-                                    {{ $user->name }} 
-                                    @if(auth()->id() === $user->id)
-                                        <span class="ml-2 bg-orange-100 text-orange-600 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">You</span>
-                                    @endif
-                                </td>
-                                <td class="p-4 text-gray-600">{{ $user->email }}</td>
-                                <td class="p-4 text-gray-500">{{ $user->created_at->format('d M, Y') }}</td>
-                                <td class="p-4 flex justify-center">
+            <button type="button" onclick="openModal('createUserModal')" class="btn btn-ink px-4 py-2 text-[0.9375rem]">
+                <i class="fa-solid fa-user-plus text-sm" aria-hidden="true"></i> Add admin
+            </button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Added</th>
+                        <th scope="col" class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($users as $user)
+                        <tr>
+                            <td class="font-semibold text-ink">
+                                {{ $user->name }}
+                                @if(auth()->id() === $user->id)
+                                    <span class="ml-2 rounded-full bg-paper-deep px-2 py-0.5 text-xs font-semibold text-ink-soft">You</span>
+                                @endif
+                            </td>
+                            <td class="text-ink-soft">{{ $user->email }}</td>
+                            <td class="whitespace-nowrap text-ink-soft">{{ $user->created_at->format('d M Y') }}</td>
+                            <td>
+                                <div class="flex justify-end">
                                     @if(auth()->id() !== $user->id)
-                                        <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to revoke admin access for {{ addslashes($user->name) }}?');">
+                                        <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Remove admin access for {{ addslashes($user->name) }}?');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="w-8 h-8 bg-red-50 text-red-600 rounded-lg hover:bg-red-600 hover:text-white transition flex items-center justify-center" title="Remove Admin">
-                                                <i class="fa-solid fa-trash-can text-xs"></i>
+                                            <button type="submit" class="icon-btn icon-btn-danger" title="Remove admin" aria-label="Remove admin access for {{ $user->name }}">
+                                                <i class="fa-solid fa-user-minus text-xs" aria-hidden="true"></i>
                                             </button>
                                         </form>
                                     @else
-                                        <span class="text-xs text-gray-400 italic">Current User</span>
+                                        <span class="text-sm text-ink-faint">Signed in</span>
                                     @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
-
-    </div>
+    </section>
 </div>
 
-<!-- Modal: Create New Lead -->
-<div id="createModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
-        <h3 class="text-xl font-bold text-[#0B1C3F] mb-4">Add New Lead</h3>
-        <form action="{{ route('admin.leads.store') }}" method="POST" class="space-y-4">
+{{-- Modals --}}
+@php
+    $modalShell = 'fixed inset-0 z-50 hidden items-center justify-center bg-ink-deep/50 p-4';
+@endphp
+
+<div id="createModal" class="{{ $modalShell }}" role="dialog" aria-modal="true" aria-labelledby="createModal-title" onclick="if (event.target === this) closeModal('createModal')">
+    <div class="slip w-full max-w-md">
+        <h2 id="createModal-title" class="t-sub">Add a lead</h2>
+        <form action="{{ route('admin.leads.store') }}" method="POST" class="mt-5 space-y-4">
             @csrf
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
-                <input type="text" name="name" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="create_name" class="field-label">Full name</label>
+                <input id="create_name" type="text" name="name" required class="field">
             </div>
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Mobile Number</label>
-                <input type="tel" name="phone" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="create_phone" class="field-label">Mobile number</label>
+                <input id="create_phone" type="tel" name="phone" required class="field">
             </div>
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">State</label>
-                <input type="text" name="state" required placeholder="e.g. Maharashtra" class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="create_state" class="field-label">State</label>
+                <input id="create_state" type="text" name="state" required placeholder="For example, Maharashtra" class="field">
             </div>
-            <div class="flex justify-end gap-2 mt-6">
-                <button type="button" onclick="closeModal('createModal')" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-md">Cancel</button>
-                <button type="submit" class="px-5 py-2 bg-orange-500 text-white font-semibold rounded-md hover:bg-orange-600">Save Lead</button>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('createModal')" class="btn btn-line">Cancel</button>
+                <button type="submit" class="btn btn-action">Save lead</button>
             </div>
         </form>
     </div>
 </div>
 
-<!-- Modal: Edit Lead -->
-<div id="editModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
-        <h3 class="text-xl font-bold text-[#0B1C3F] mb-4">Edit Lead #<span id="edit_id_display"></span></h3>
-        <form id="editForm" method="POST" class="space-y-4">
+<div id="editModal" class="{{ $modalShell }}" role="dialog" aria-modal="true" aria-labelledby="editModal-title" onclick="if (event.target === this) closeModal('editModal')">
+    <div class="slip w-full max-w-md">
+        <h2 id="editModal-title" class="t-sub">Edit lead</h2>
+        <form id="editForm" method="POST" class="mt-5 space-y-4">
             @csrf
             @method('PUT')
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
-                <input type="text" name="name" id="edit_name" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="edit_name" class="field-label">Full name</label>
+                <input type="text" name="name" id="edit_name" required class="field">
             </div>
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Mobile Number</label>
-                <input type="tel" name="phone" id="edit_phone" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="edit_phone" class="field-label">Mobile number</label>
+                <input type="tel" name="phone" id="edit_phone" required class="field">
             </div>
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">State</label>
-                <input type="text" name="state" id="edit_state" required class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="edit_state" class="field-label">State</label>
+                <input type="text" name="state" id="edit_state" required class="field">
             </div>
-            <div class="flex justify-end gap-2 mt-6">
-                <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-md">Cancel</button>
-                <button type="submit" class="px-5 py-2 bg-[#0B1C3F] text-white font-semibold rounded-md hover:bg-blue-900">Update Lead</button>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('editModal')" class="btn btn-line">Cancel</button>
+                <button type="submit" class="btn btn-ink">Save changes</button>
             </div>
         </form>
     </div>
 </div>
 
-<!-- Modal: Create New Admin User -->
-<div id="createUserModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
-        <h3 class="text-xl font-bold text-[#0B1C3F] mb-1">Create New Admin</h3>
-        <p class="text-xs text-gray-500 mb-4">This user will be able to log in and manage all data.</p>
-        
-        <form action="{{ route('admin.users.store') }}" method="POST" class="space-y-4">
+<div id="createUserModal" class="{{ $modalShell }}" role="dialog" aria-modal="true" aria-labelledby="createUserModal-title" onclick="if (event.target === this) closeModal('createUserModal')">
+    <div class="slip w-full max-w-md">
+        <h2 id="createUserModal-title" class="t-sub">Add an admin</h2>
+        <p class="mt-1 text-sm text-ink-soft">This person will be able to sign in and manage all leads and admins.</p>
+        <form action="{{ route('admin.users.store') }}" method="POST" class="mt-5 space-y-4">
             @csrf
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
-                <input type="text" name="name" required placeholder="John Doe" class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="user_name" class="field-label">Full name</label>
+                <input id="user_name" type="text" name="name" required class="field">
             </div>
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
-                <input type="email" name="email" required placeholder="admin@legalsuccessindia.com" class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="user_email" class="field-label">Email address</label>
+                <input id="user_email" type="email" name="email" required autocomplete="off" class="field">
             </div>
             <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
-                <input type="password" name="password" required minlength="8" placeholder="Minimum 8 characters" class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                <label for="user_password" class="field-label">Password</label>
+                <input id="user_password" type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters" class="field">
             </div>
-            <div class="flex justify-end gap-2 mt-6">
-                <button type="button" onclick="closeModal('createUserModal')" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-md">Cancel</button>
-                <button type="submit" class="px-5 py-2 bg-orange-500 text-white font-semibold rounded-md hover:bg-orange-600">Create Account</button>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('createUserModal')" class="btn btn-line">Cancel</button>
+                <button type="submit" class="btn btn-action">Add admin</button>
             </div>
         </form>
     </div>
 </div>
+@endsection
 
-<!-- Scripts for Charts and Modals -->
+@section('bodyscript')
 <script>
-    // Modal Control Functions
     function openModal(id) {
-        document.getElementById(id).classList.remove('hidden');
-        document.getElementById(id).classList.add('flex');
+        const el = document.getElementById(id);
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        const first = el.querySelector('input:not([type=hidden])');
+        if (first) first.focus();
     }
+
     function closeModal(id) {
-        document.getElementById(id).classList.add('hidden');
-        document.getElementById(id).classList.remove('flex');
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
     }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        ['createModal', 'editModal', 'createUserModal'].forEach(closeModal);
+    });
+
     function openEditModal(id, name, phone, state) {
-        document.getElementById('edit_id_display').innerText = id;
         document.getElementById('edit_name').value = name;
         document.getElementById('edit_phone').value = phone;
         document.getElementById('edit_state').value = state;
-        
-        // Dynamically update form action URL
-        let form = document.getElementById('editForm');
-        form.action = "/admin/leads/" + id;
-        
+        document.getElementById('editForm').action = "{{ url('/admin/leads') }}/" + encodeURIComponent(id);
         openModal('editModal');
     }
 
-    // Chart 1: Submissions Over Time (Line Chart)
-    const ctxDate = document.getElementById('dateChart').getContext('2d');
-    new Chart(ctxDate, {
-        type: 'line',
-        data: {
-            labels: {!! json_encode($leadsByDate->keys()) !!},
-            datasets: [{
-                label: 'New Applications',
-                data: {!! json_encode($leadsByDate->values()) !!},
-                borderColor: '#F97316', // Orange 500
-                backgroundColor: 'rgba(249, 115, 22, 0.1)',
-                borderWidth: 3,
-                tension: 0.3,
-                fill: true
-            }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-    });
+    if (window.Chart) {
+        Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+        Chart.defaults.color = '#4A5482';
 
-    // Chart 2: Top States (Doughnut Chart)
-    const ctxState = document.getElementById('stateChart').getContext('2d');
-    new Chart(ctxState, {
-        type: 'doughnut',
-        data: {
-            labels: {!! json_encode($leadsByState->keys()) !!},
-            datasets: [{
-                data: {!! json_encode($leadsByState->values()) !!},
-                backgroundColor: ['#0B1C3F', '#F97316', '#3B82F6', '#10B981', '#64748B']
-            }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-    });
+        const dateCanvas = document.getElementById('dateChart');
+        if (dateCanvas) {
+            new Chart(dateCanvas, {
+                type: 'bar',
+                data: {
+                    labels: @json($leadsByDate->keys()),
+                    datasets: [{
+                        label: 'Submissions',
+                        data: @json($leadsByDate->values()),
+                        backgroundColor: '#16205A',
+                        hoverBackgroundColor: '#F4A21D',
+                        borderRadius: 6,
+                        maxBarThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#E7EBF3' }, border: { display: false } }
+                    }
+                }
+            });
+        }
+
+        const stateCanvas = document.getElementById('stateChart');
+        if (stateCanvas) {
+            new Chart(stateCanvas, {
+                type: 'doughnut',
+                data: {
+                    labels: @json($leadsByState->keys()),
+                    datasets: [{
+                        data: @json($leadsByState->values()),
+                        backgroundColor: ['#16205A', '#F4A21D', '#1E7A52', '#6A78B8', '#C9CFE3'],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, boxHeight: 12, padding: 14 } } }
+                }
+            });
+        }
+    }
 </script>
 @endsection

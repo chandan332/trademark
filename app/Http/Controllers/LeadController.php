@@ -10,8 +10,9 @@ class LeadController extends Controller
     {
         // 1. Validate the form data
         $validatedData = $request->validate([
+            'category' => 'required|string|max:50',
             'name'  => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|string|max:10',
             'state' => 'required|string|max:255',
         ]);
 

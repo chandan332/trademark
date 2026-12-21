@@ -32,29 +32,27 @@
 @endsection
 
 @section('content')
-<section class="py-12 md:py-32 px-8 bg-gray-50 min-h-[70vh] flex items-center justify-center">
-    <div class="max-w-2xl w-full mx-auto text-center">
-
-        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl border border-gray-100">
-            <!-- Checkmark Icon -->
-            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+<section>
+    <div class="wrap py-16 md:py-24">
+        <div class="slip mx-auto max-w-xl text-center">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-seal-wash text-seal">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
                 </svg>
             </div>
 
-            <h1 class="text-3xl md:text-4xl font-bold text-[#0B1C3F] mb-4">Thank You!</h1>
-            <p class="text-gray-600 text-lg mb-8">
-                Your application details have been submitted successfully. Our team will contact you shortly to guide you through the next steps.
+            <h1 class="t-page mt-6">Application received</h1>
+            <p class="mx-auto mt-4 max-w-md muted">
+                Your details have been submitted. Our team will call you shortly to guide you through the next steps.
             </p>
 
-            <div class="p-4 bg-orange-50 rounded-lg border border-orange-100 inline-block">
-                <p class="text-gray-700 text-sm font-semibold">
-                    Redirecting to homepage in <span id="countdown" class="text-orange-500 text-lg font-bold">10</span> seconds...
+            <div class="mt-8 border-t border-dashed border-rule pt-6">
+                <p class="text-sm text-ink-soft">
+                    Taking you to the home page in <span id="countdown" class="font-semibold text-ink">10</span> seconds.
                 </p>
+                <a href="{{ url('/') }}" class="link mt-3 inline-block text-sm font-semibold">Go now</a>
             </div>
         </div>
-
     </div>
 </section>
 @endsection
@@ -72,7 +70,7 @@
 
             if (timeLeft <= 0) {
                 clearInterval(timer);
-                window.location.href = "{{ url('/') }}"; // Change this if your home route is different
+                window.location.href = "{{ url('/') }}";
             }
         }, 1000);
     });

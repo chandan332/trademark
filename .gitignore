@@ -29,6 +29,6 @@ Homestead.json
 .phpactor.json
 auth.json
 
-package-lock.json
+*-lock.json
 composer.lock
 fonts-manifest.dev.json

@@ -1,75 +1,71 @@
-<header class="w-full relative z-50">
-    <!-- Top Dark Blue Bar -->
-    <div class="hidden bg-[#0B1C3F] text-white text-[11px] sm:text-xs py-2 px-4 md:flex flex-col sm:flex-row justify-between items-center">
-        <!-- Hidden on very small screens, visible on sm and up -->
-        <div class="hidden sm:flex space-x-4 mb-2 sm:mb-0 text-center">
-            <span>✓ 10,000+ Happy Clients</span>
-            <span>✓ Expert Legal Professionals</span>
-        </div>
-        <!-- Mobile only simplified text -->
-        <div class="flex sm:hidden mb-2 text-center font-semibold">
-            <span>✓ Expert Legal Professionals</span>
-        </div>
-        
-        <div class="flex space-x-4 items-center">
-            <span>Follow Us: </span>
-            <div class="flex space-x-2">
-                <div class="w-4 h-4 bg-white rounded-full opacity-50 cursor-pointer hover:opacity-100"></div>
-                <div class="w-4 h-4 bg-white rounded-full opacity-50 cursor-pointer hover:opacity-100"></div>
-                <div class="w-4 h-4 bg-white rounded-full opacity-50 cursor-pointer hover:opacity-100"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Navigation -->
-    <nav class="bg-white shadow-md px-4 sm:px-8 flex flex-wrap justify-between items-center">
-        
-        <!-- Logo Area -->
-        <a href="/" class="flex items-center">
-             <!-- IMPORTANT: Put your exact logo image tag here -->
-             <img src="{{ Vite::asset('resources/images/logo.jpeg') }}" alt="Trademarkapply" class="h-16 md:h-24 w-auto object-contain">
+@php
+    $nav = [
+        ['label' => 'Trademark', 'href' => '/trademark#trademark-form', 'match' => 'trademark'],
+        ['label' => 'Copyright', 'href' => '/copyright#copyright-form', 'match' => 'copyright'],
+        ['label' => 'GST', 'href' => '/gst-registration#gst-form', 'match' => 'gst-registration'],
+        ['label' => 'About', 'href' => '/about', 'match' => 'about'],
+        ['label' => 'Contact', 'href' => '/contact#contact-form', 'match' => 'contact'],
+    ];
+@endphp
+<header class="sticky top-0 z-50 border-b border-rule bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <nav class="wrap flex h-18 items-center justify-between gap-6 md:h-20" aria-label="Main">
+        <a href="/" class="flex shrink-0 items-center" aria-label="Trademarkapply home">
+            <img src="{{ Vite::asset('resources/images/logo.jpeg') }}" alt="Trademarkapply" class="h-12 w-auto md:h-14">
         </a>
 
-        <!-- Hamburger Menu Button (Visible only on mobile) -->
-        <button id="mobile-menu-btn" class="lg:hidden p-2 text-[#0B1C3F] focus:outline-none hover:bg-gray-100 rounded-md transition">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        <ul class="hidden items-center gap-1 lg:flex">
+            @foreach($nav as $item)
+                @php $active = request()->is($item['match']); @endphp
+                <li>
+                    <a href="{{ $item['href'] }}"
+                        @if($active) aria-current="page" @endif
+                        class="relative rounded-md px-3 py-2 text-[0.9375rem] font-semibold transition-colors {{ $active ? 'text-ink' : 'text-ink-soft hover:text-ink' }}">
+                        {{ $item['label'] }}
+                        @if($active)
+                            <span class="absolute inset-x-3 -bottom-[1.3rem] h-[3px] rounded-full bg-saffron" aria-hidden="true"></span>
+                        @endif
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+
+        <div class="hidden items-center gap-5 lg:flex">
+            <a href="tel:+917605890360" class="text-right leading-tight">
+                <span class="block text-xs text-ink-soft">Mon to Sat, 11am to 8pm</span>
+                <span class="block font-semibold text-ink">+91 76058 90360</span>
+            </a>
+            <a href="/trademark#trademark-form" class="btn btn-action">Apply now</a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" class="-mr-2 rounded-lg p-2 text-ink lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+            <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10" />
             </svg>
         </button>
-
-        <!-- Navigation Links & CTA (Hidden on mobile by default) -->
-        <div id="mobile-menu" class="hidden w-full lg:flex lg:items-center lg:w-auto mt-4 lg:mt-0 basis-full lg:basis-auto transition-all duration-300">
-            
-            <ul class="flex flex-col lg:flex-row lg:space-x-6 space-y-4 lg:space-y-0 text-sm font-bold text-[#0B1C3F] uppercase items-center mb-6 lg:mb-0">
-                <li class="hover:text-orange-500 transition"><a href="/">Home</a></li>
-                <li class="hover:text-orange-500 transition"><a href="/about">About</a></li>
-                <li class="hover:text-orange-500 transition"><a href="/trademark#trademark-form">Trademark</a></li>
-                <li class="hover:text-orange-500 transition"><a href="/copyright#copyright-form">Copyright</a></li>
-                <li class="hover:text-orange-500 transition"><a href="/contact#contact-form">Contact</a></li>
-            </ul>
-
-            <!-- Call to Action -->
-            <div class="hidden xl:flex flex-col lg:flex-row items-center lg:ml-8 space-y-4 lg:space-y-0">
-                <div class="text-center lg:text-right mr-6">
-                    <p class="text-xs text-gray-500 font-medium">Call Us Now</p>
-                    <p class="font-bold text-[#0B1C3F] text-lg">+91 76058 90360</p>
-                </div>
-                <button class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 lg:py-2 rounded-md font-bold text-sm shadow-lg transition duration-300 w-full lg:w-auto">
-                    FREE CONSULTATION
-                </button>
-            </div>
-
-        </div>
     </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-rule bg-white lg:hidden">
+        <ul class="wrap py-3">
+            <li><a href="/" class="block border-b border-rule py-3.5 font-semibold text-ink">Home</a></li>
+            @foreach($nav as $item)
+                <li><a href="{{ $item['href'] }}" class="block border-b border-rule py-3.5 font-semibold text-ink">{{ $item['label'] }}</a></li>
+            @endforeach
+        </ul>
+        <div class="wrap flex flex-col gap-3 pb-6">
+            <a href="/trademark#trademark-form" class="btn btn-action btn-lg">Apply now</a>
+            <a href="tel:+917605890360" class="btn btn-line">Call +91 76058 90360</a>
+        </div>
+    </div>
 </header>
 
-<!-- Simple Script for Mobile Menu Toggle -->
 <script>
-    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+    (function () {
+        const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
-        // Toggle the classes to show/hide the menu on mobile
-        menu.classList.toggle('hidden');
-        menu.classList.toggle('flex');
-        menu.classList.toggle('flex-col');
-    });
+        btn.addEventListener('click', function () {
+            const open = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', String(open));
+            btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        });
+    })();
 </script>

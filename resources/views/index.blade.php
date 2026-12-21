@@ -4,224 +4,177 @@
 @section('description', 'Register your brand name, logo, slogan, or business trademark online in India with expert trademark search, filing, objection handling, and renewal support.')
 
 @section('content')
-<!-- Hero Section (Rice Bowl) -->
- 
-<section class="relative bg-linear-to-b from-[#E6F0FA] to-white overflow-hidden py-8 md:py-20 px-8">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center relative z-10">
-        
-        <!-- Text Content -->
-        <div class="md:w-1/2 mt-10 md:mt-0 text-center md:text-left z-20">
-            <h1 class="text-5xl md:text-7xl font-serif font-bold text-[#4B61A6] leading-none">
-                Protect Your Brand with 
-                <span class="block text-2xl md:text-3xl text-gray-600 font-sans mt-2 tracking-widest">Trademark Registration</span>
-            </h1>
-            <p class="mt-6 text-gray-500 text-sm max-w-md mx-auto md:mx-0 leading-relaxed">
-                Register your brand name, logo or slogan and secure your business identity across India.
+
+{{-- Hero: the visitor sees their own brand name carrying a ™ --}}
+<section class="relative overflow-hidden">
+    <div class="wrap grid items-start gap-12 py-12 md:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div class="lg:pt-6">
+            <h1 class="t-hero max-w-[14ch]">Register your brand as a trademark in India</h1>
+            <p class="lede mt-6">
+                We search, file and follow up on your brand name, logo or slogan, so you can put a ™ on it this week. Filing help starts at ₹699.
             </p>
-            <button class="mt-8 bg-[#4b62a6] hover:bg-[#4b62a689] text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300">
-                REGISTER NOW
-            </button>
+
+            <div class="mt-10 rounded-xl border border-rule bg-white p-5 sm:p-6">
+                <label for="brand-preview-input" class="text-sm font-semibold text-ink">See your brand with a ™</label>
+                <input id="brand-preview-input" type="text" maxlength="28" autocomplete="off" spellcheck="false"
+                    class="field mt-2" placeholder="Type your brand name">
+                <p class="mt-6 overflow-hidden font-display font-bold leading-[1.05] text-ink" style="font-size: clamp(2.25rem, 6vw, 4.5rem); letter-spacing: -0.04em;" aria-live="polite">
+                    <span id="brand-preview-name" class="break-words">YourBrand</span><sup class="ml-1 align-super text-saffron-deep" style="font-size: 0.38em;">™</sup>
+                </p>
+                <p class="mt-4 text-[0.9375rem] text-ink-soft">
+                    You can use ™ as soon as your application is filed. The ® follows once the Trade Marks Registry approves it.
+                </p>
+            </div>
         </div>
 
-        <!-- Image Content Area -->
-        <div class="md:w-1/2 relative mt-16 md:mt-0 flex justify-center">
-            <!-- Decorative Circle -->
-            <div class="absolute bg-[#5C6BC0] rounded-full w-75 h-75 md:w-112.5 md:h-112.5 -z-10 top-1/2 transform -translate-y-1/2"></div>
-            <!-- Main Bowl Image (Placeholder) -->
-            <div class="w-64 h-64 md:w-96 md:h-96 bg-gray-300 rounded-full border-8 border-white shadow-2xl flex items-center justify-center text-gray-500">
-                <img src="{{ Vite::asset('resources/images/logo.jpeg') }}" alt="Rice Bowl" class="w-full h-full object-cover shadow-lg rounded-full">
-            </div>
-
-            <!-- Floating Elements (Chopsticks, leaves, etc) -->
-            <div class="absolute top-0 right-10 w-2 h-64 hidden md:block bg-gray-800 rotate-12 rounded"></div>
-            <div class="absolute top-4 right-16 w-2 h-64 hidden md:block bg-gray-800 rotate-12 rounded"></div>
+        <div id="apply" class="lg:sticky lg:top-28">
+            @include('partials.lead-form', [
+                'category' => 'TRADEMARK_REGISTRATION',
+                'service' => 'Trademark registration',
+                'price' => '₹699',
+                'cta' => 'Start my application',
+            ])
+            <p class="mt-5 flex items-center justify-center gap-2 text-sm text-ink-soft">
+                <i class="fa-solid fa-user-check text-seal" aria-hidden="true"></i>
+                Trusted by 10,000+ clients across India
+            </p>
         </div>
     </div>
 </section>
 
-<!-- Why Trademark Registration Matters Section -->
-<section class="py-20 px-8 bg-gray-50">
-    <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold text-[#0B1C3F]">Why Trademark Registration Matters?</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100 flex items-start space-x-4">
-                <div class="text-orange-500 text-2xl">🛡️</div>
-                <div>
-                    <h4 class="font-bold text-gray-800 mb-2">Protect Brand Identity</h4>
-                    <p class="text-sm text-gray-500">Secure your unique brand identity from competitors and copycats.</p>
-                </div>
+{{-- What can be registered: shown as specimens, the way a mark appears in the registry --}}
+<section class="border-y border-rule bg-white">
+    <div class="wrap py-16 md:py-20">
+        <h2 class="t-section max-w-xl">What you can protect</h2>
+        <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-rule">
+            <div class="md:pr-8">
+                <p class="font-display text-3xl font-bold tracking-tight text-ink">Nimbu &amp; Co.<sup class="text-base text-saffron-deep">™</sup></p>
+                <h3 class="mt-5 font-sans text-lg font-semibold tracking-normal">Brand or business name</h3>
+                <p class="mt-1.5 muted">The name customers ask for. Registering it stops others trading under the same or a confusingly similar name.</p>
             </div>
-            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100 flex items-start space-x-4">
-                <div class="text-orange-500 text-2xl">🚫</div>
-                <div>
-                    <h4 class="font-bold text-gray-800 mb-2">Prevent Unauthorized Use</h4>
-                    <p class="text-sm text-gray-500">Stop others from using your brand name or logo without permission.</p>
+            <div class="md:px-8">
+                <div class="flex h-[2.25rem] items-center gap-2" aria-hidden="true">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-display text-sm font-bold text-saffron">N</span>
+                    <span class="h-9 w-9 rotate-45 rounded-sm border-[3px] border-ink"></span>
                 </div>
+                <h3 class="mt-5 font-sans text-lg font-semibold tracking-normal">Logo or symbol</h3>
+                <p class="mt-1.5 muted">Your logo as a device mark, protected in the exact form you use it on packaging, signage and online.</p>
             </div>
-            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100 flex items-start space-x-4">
-                <div class="text-orange-500 text-2xl">🤝</div>
-                <div>
-                    <h4 class="font-bold text-gray-800 mb-2">Build Customer Trust</h4>
-                    <p class="text-sm text-gray-500">Establish authenticity and build long-term trust with your customers.</p>
-                </div>
-            </div>
-            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100 flex items-start space-x-4">
-                <div class="text-orange-500 text-2xl">💎</div>
-                <div>
-                    <h4 class="font-bold text-gray-800 mb-2">Valuable Business Asset</h4>
-                    <p class="text-sm text-gray-500">Create an intangible asset that can be franchised or sold commercially.</p>
-                </div>
-            </div>
-            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100 flex items-start space-x-4">
-                <div class="text-orange-500 text-2xl">⚖️</div>
-                <div>
-                    <h4 class="font-bold text-gray-800 mb-2">Exclusive Legal Rights</h4>
-                    <p class="text-sm text-gray-500">Gain nationwide exclusive rights to use your brand in your industry.</p>
-                </div>
+            <div class="md:pl-8">
+                <p class="font-display text-xl font-medium leading-[2.25rem] text-ink">“Fresh from the first squeeze”</p>
+                <h3 class="mt-5 font-sans text-lg font-semibold tracking-normal">Slogan or tagline</h3>
+                <p class="mt-1.5 muted">A distinctive line tied to your brand can be registered too, as long as it is not a plain description.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Registration Process Section -->
-<section class="py-20 px-8 bg-white">
-    <div class="max-w-7xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-[#0B1C3F] mb-16 uppercase tracking-wider">Registration Process</h2>
-        <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-8 relative">
-            <!-- Connecting Line (Desktop) -->
-            <div class="hidden md:block absolute top-10 left-1/8 right-1/8 h-0.5 bg-gray-200 -z-10 w-3/4 mx-auto"></div>
-
-            <div class="flex flex-col items-center group w-full md:w-1/4">
-                <div class="w-20 h-20 bg-white border-4 border-[#0B1C3F] text-[#0B1C3F] rounded-full flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-[#0B1C3F] group-hover:text-white transition duration-300">1</div>
-                <h3 class="font-bold text-gray-800 mb-2">Step 1</h3>
-                <p class="text-sm text-gray-500">Trademark Search</p>
+{{-- The process is a real sequence, so it is numbered --}}
+<section>
+    <div class="wrap py-16 md:py-24">
+        <div class="grid gap-6 md:grid-cols-[1fr_1.6fr] md:gap-16">
+            <div>
+                <h2 class="t-section">How registration works</h2>
+                <p class="mt-4 muted max-w-sm">Four steps, handled online. Your part is sending a few documents; we take care of the rest.</p>
             </div>
-            <div class="flex flex-col items-center group w-full md:w-1/4">
-                <div class="w-20 h-20 bg-white border-4 border-[#0B1C3F] text-[#0B1C3F] rounded-full flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-[#0B1C3F] group-hover:text-white transition duration-300">2</div>
-                <h3 class="font-bold text-gray-800 mb-2">Step 2</h3>
-                <p class="text-sm text-gray-500">Document Collection</p>
-            </div>
-            <div class="flex flex-col items-center group w-full md:w-1/4">
-                <div class="w-20 h-20 bg-white border-4 border-[#0B1C3F] text-[#0B1C3F] rounded-full flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-[#0B1C3F] group-hover:text-white transition duration-300">3</div>
-                <h3 class="font-bold text-gray-800 mb-2">Step 3</h3>
-                <p class="text-sm text-gray-500">Application Filing</p>
-            </div>
-            <div class="flex flex-col items-center group w-full md:w-1/4">
-                <div class="w-20 h-20 bg-white border-4 border-[#0B1C3F] text-[#0B1C3F] rounded-full flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-[#0B1C3F] group-hover:text-white transition duration-300">4</div>
-                <h3 class="font-bold text-gray-800 mb-2">Step 4</h3>
-                <p class="text-sm text-gray-500">TM Application Number</p>
-            </div>
+            <ol class="border-t border-rule">
+                @foreach([
+                    ['Trademark search', 'We check the registry for existing marks that clash with yours and tell you how strong your name is.'],
+                    ['Document collection', 'You send your Aadhaar, PAN and logo over WhatsApp or email. We pick the right class for your goods or services.'],
+                    ['Application filing', 'We prepare and file your application with the Trade Marks Registry under your name.'],
+                    ['TM application number', 'You receive your application number and can start using ™ with your brand straight away.'],
+                ] as $i => [$title, $text])
+                    <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-rule py-6">
+                        <span class="font-display text-2xl font-bold text-saffron-deep">{{ $i + 1 }}</span>
+                        <div>
+                            <h3 class="font-sans text-lg font-semibold tracking-normal">{{ $title }}</h3>
+                            <p class="mt-1 muted">{{ $text }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
         </div>
     </div>
 </section>
 
-<!-- Documents Required & Why Choose Us Split Section -->
-<section class="py-20 px-8 bg-gray-50">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
-        
-        <!-- Documents Required -->
-        <div class="lg:w-1/2">
-            <h2 class="text-3xl font-bold text-[#0B1C3F] mb-8">Documents Required</h2>
-            <ul class="space-y-4">
-                <li class="flex items-center bg-white p-4 rounded shadow-sm border-l-4 border-orange-500">
-                    <span class="text-green-500 mr-3">✓</span> <span class="font-semibold text-gray-700">Aadhaar Card</span>
-                </li>
-                <li class="flex items-center bg-white p-4 rounded shadow-sm border-l-4 border-orange-500">
-                    <span class="text-green-500 mr-3">✓</span> <span class="font-semibold text-gray-700">PAN Card</span>
-                </li>
-                <li class="flex items-center bg-white p-4 rounded shadow-sm border-l-4 border-orange-500">
-                    <span class="text-green-500 mr-3">✓</span> <span class="font-semibold text-gray-700">Brand Name</span>
-                </li>
-                <li class="flex items-center bg-white p-4 rounded shadow-sm border-l-4 border-orange-500">
-                    <span class="text-green-500 mr-3">✓</span> <span class="font-semibold text-gray-700">Logo (Optional)</span>
-                </li>
-                <li class="flex items-center bg-white p-4 rounded shadow-sm border-l-4 border-orange-500">
-                    <span class="text-green-500 mr-3">✓</span> <span class="font-semibold text-gray-700">Mobile Number & Email ID</span>
-                </li>
+{{-- Documents and reasons --}}
+<section class="bg-white border-y border-rule">
+    <div class="wrap grid gap-14 py-16 md:grid-cols-2 md:gap-20 md:py-24">
+        <div>
+            <h2 class="t-section">Keep these ready</h2>
+            <p class="mt-4 muted">Five things are all we need to file a trademark for an individual or sole proprietor.</p>
+            <ul class="ticks mt-8 text-lg">
+                <li>Aadhaar card</li>
+                <li>PAN card</li>
+                <li>Your brand name</li>
+                <li>Logo, if you have one</li>
+                <li>Mobile number and email address</li>
             </ul>
         </div>
-
-        <!-- Why Choose Us -->
-        <div class="lg:w-1/2 bg-[#0B1C3F] text-white p-10 rounded-2xl shadow-xl">
-            <h2 class="text-3xl font-bold mb-8">Why Choose Us?</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center font-bold">★</div>
-                    <span class="font-semibold">Expert Assistance</span>
+        <div>
+            <h2 class="t-section">Why register at all</h2>
+            <dl class="mt-8 space-y-6">
+                <div>
+                    <dt class="font-semibold text-ink">Exclusive rights across India</dt>
+                    <dd class="mt-1 muted">A registered mark gives you the sole right to use it for your class of goods or services nationwide.</dd>
                 </div>
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center font-bold">₹</div>
-                    <span class="font-semibold">Affordable Pricing</span>
+                <div>
+                    <dt class="font-semibold text-ink">A way to stop copycats</dt>
+                    <dd class="mt-1 muted">You can take action against anyone using your name or logo without permission.</dd>
                 </div>
-                
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center font-bold">💻</div>
-                    <span class="font-semibold">100% Online Process</span>
+                <div>
+                    <dt class="font-semibold text-ink">Customer trust</dt>
+                    <dd class="mt-1 muted">The ™ and ® symbols show buyers your brand is established and protected.</dd>
                 </div>
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center font-bold">⚡</div>
-                    <span class="font-semibold">Quick Support</span>
+                <div>
+                    <dt class="font-semibold text-ink">An asset you own</dt>
+                    <dd class="mt-1 muted">A trademark can be licensed, franchised or sold, and adds to the value of your business.</dd>
                 </div>
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center font-bold">🔍</div>
-                    <span class="font-semibold">Transparent Process</span>
-                </div>
-            </div>
+            </dl>
         </div>
     </div>
 </section>
 
-<!-- Final Call to Action -->
-<section class="py-16 px-8 bg-linear-to-r from-orange-500 to-yellow-500 text-center">
-    <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl md:text-5xl font-bold text-white py-4 shadow-sm">Ready to Protect Your Brand?</h2>
-        <p class="text-lg text-white mb-8 font-medium">Start your trademark registration today and secure your business future.</p>
-        <button class="bg-[#0B1C3F] hover:bg-blue-900 text-white font-bold text-lg py-4 px-10 rounded-full shadow-2xl transition duration-300 transform hover:-translate-y-1">
-            APPLY NOW ➔
-        </button>
+{{-- One real client voice --}}
+<section>
+    <div class="wrap py-16 md:py-24">
+        <figure class="max-w-3xl">
+            <blockquote class="font-display font-medium leading-snug text-ink" style="font-size: clamp(1.375rem, 2.6vw, 1.875rem); letter-spacing: -0.015em;">
+                “These people are real and trustworthy. When I contacted them, I was wondering what kind of people they are, but their response is very good and the process is completed very quickly and you get your certificate.”
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-saffron-wash font-display font-bold text-saffron-deep">R</span>
+                <span>
+                    <span class="block font-semibold text-ink">Ruby Dubey</span>
+                    <span class="block text-sm text-ink-soft">Trademark client</span>
+                </span>
+            </figcaption>
+        </figure>
     </div>
 </section>
 
-<!-- Happy Customers Section -->
-<section class="py-24 px-8 bg-white relative overflow-hidden">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16 relative z-10">
-        <!-- Quote Area -->
-        <div class="md:w-1/2 relative flex justify-center">
-            <!-- Decorative Blob/Bubble -->
-            <div class="bg-white rounded-3xl rounded-tl-none shadow-xl p-8 max-w-sm relative z-10 border border-gray-100">
-                <p class="text-gray-500 text-sm leading-relaxed mb-6">
-                    These people are real and trustworthy. When I contacted them, I was wondering what kind of people they are, but their response is very good and the process is completed very quickly and you get your certificate. Thank you very much for this legal service.😊♥️🙏
-                </p>
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full shrink-0"><i class="fa-solid fa-circle-user text-5xl text-gray-300"></i></div>
-                    <div>
-                        <h4 class="font-bold text-gray-800 text-sm">Ruby Dubey</h4>
-                        <p class="text-teal-400 text-xs">@ruby_dubey</p>
-                    </div>
-                </div>
-            </div>
-            <!-- Half image clipping on the left (decorative) -->
-            <div class="absolute -left-32 -top-16 w-64 h-64 bg-gray-200 rounded-full -z-10 opacity-50">
-                <!-- <img src="{{ Vite::asset('resources/images/logo.jpeg') }}" alt="Rice Bowl" class="w-full h-full object-cover rounded-full"> -->
-            </div>
+{{-- Closing call to action --}}
+<section class="bg-ink">
+    <div class="wrap flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-center md:py-16">
+        <div>
+            <h2 class="t-section text-white">File your trademark before someone else does.</h2>
+            <p class="mt-3 max-w-xl text-white/75">Share three details and we call you back to start your application.</p>
         </div>
-
-        <!-- Text Area -->
-        <div class="md:w-1/2 text-center md:text-left">
-            <h2 class="text-3xl md:text-4xl font-light text-gray-800 mb-6">
-                Our Happy<br><span class="font-semibold">Customers</span>
-            </h2>
-            <p class="text-gray-500 text-sm leading-relaxed mb-8 max-w-sm mx-auto md:mx-0">
-                Our biggest achievement is your satisfaction...
-            </p>
-            <div class="flex justify-center md:justify-start gap-4 text-teal-400">
-                <button class="opacity-50 hover:opacity-100">←</button>
-                <button class="hover:opacity-80">→</button>
-            </div>
-        </div>
+        <a href="#apply" class="btn btn-action btn-lg shrink-0">Start my application</a>
     </div>
 </section>
+@endsection
 
+@section('bodyscript')
+<script>
+    (function () {
+        const input = document.getElementById('brand-preview-input');
+        const out = document.getElementById('brand-preview-name');
+        if (!input || !out) return;
+        input.addEventListener('input', function () {
+            const value = input.value.trim();
+            out.textContent = value.length ? value : 'YourBrand';
+        });
+    })();
+</script>
 @endsection
