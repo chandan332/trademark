@@ -27,7 +27,7 @@
                 <li>Trademark registration for new and existing brands</li>
                 <li>Brand name and logo protection</li>
                 <li>Trademark objections and renewals</li>
-                <li>Copyright and GST registration</li>
+                <li>Copyright registration</li>
             </ul>
 
             <h2 class="t-sub mt-12">How we work</h2>
@@ -41,13 +41,10 @@
     </div>
 </section>
 
-<section class="bg-ink">
-    <div class="wrap flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-center">
-        <div>
-            <h2 class="t-section text-white">Ready to protect your brand?</h2>
-            <p class="mt-3 max-w-xl text-white/75">Speak to our team for trademark registration support tailored to your business.</p>
-        </div>
-        <a href="/contact#contact-form" class="btn btn-action btn-lg shrink-0">Ask for a free consultation</a>
-    </div>
-</section>
+@include('partials.cta-band', [
+    'title' => 'Ready to protect your brand?',
+    'text' => 'Speak to our team for trademark registration support tailored to your business.',
+    'href' => '/contact#contact-form',
+    'label' => 'Ask for a free consultation',
+])
 @endsection

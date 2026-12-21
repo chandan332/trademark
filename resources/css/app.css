@@ -184,11 +184,6 @@
         background: radial-gradient(circle at 6px 6px, var(--color-paper) 4px, transparent 4.5px) 0 0 / 16px 12px repeat-x;
     }
 
-    .slip-dark {
-        @apply bg-ink text-white;
-        border-color: var(--color-ink);
-    }
-
     /* Page header for inner pages */
     .page-head {
         @apply border-b border-rule bg-white;

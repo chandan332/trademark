@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('phone', 10);
             $table->string('state');
-            $table->boolean('is_contacted')->default(false)->after('state');
+            $table->boolean('is_contacted')->default(false);
             $table->timestamps();
         });
     }

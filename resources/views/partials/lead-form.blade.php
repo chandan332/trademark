@@ -34,9 +34,14 @@
         </div>
     @endif
 
-    <form action="/lead" method="POST" class="mt-5 space-y-4">
+    <form action="{{ route('lead.store') }}" method="POST" class="relative mt-5 space-y-4">
         @csrf
         <input type="hidden" name="category" value="{{ $category }}">
+        {{-- Honeypot: off screen and skipped by keyboard, so only bots fill it in --}}
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+            <label for="{{ $formId }}-website">Website</label>
+            <input id="{{ $formId }}-website" type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
 
         <div>
             <label for="{{ $formId }}-name" class="field-label">Your full name</label>

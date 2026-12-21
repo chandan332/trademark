@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Admin Login - Trademarkapply')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
 <section>
@@ -11,20 +12,8 @@
                 <h1 class="t-sub mt-0.5">Sign in to the admin dashboard</h1>
             </div>
 
-            @if(session('success'))
-                <div class="mt-5 rounded-lg border border-seal/30 bg-seal-wash p-4 text-sm text-seal" role="status">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            @if($errors->any())
-                <div class="mt-5 rounded-lg border border-alert/30 bg-alert-wash p-4 text-sm text-alert" role="alert">
-                    <ul class="list-disc pl-5">
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
+            @if(session('success') || $errors->any())
+                <div class="mt-5 space-y-3 text-sm">@include('partials.alerts')</div>
             @endif
 
             <form action="{{ route('login.attempt') }}" method="POST" class="mt-5 space-y-4">

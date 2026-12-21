@@ -2,7 +2,6 @@
     $nav = [
         ['label' => 'Trademark', 'href' => '/trademark#trademark-form', 'match' => 'trademark'],
         ['label' => 'Copyright', 'href' => '/copyright#copyright-form', 'match' => 'copyright'],
-        ['label' => 'GST', 'href' => '/gst-registration#gst-form', 'match' => 'gst-registration'],
         ['label' => 'About', 'href' => '/about', 'match' => 'about'],
         ['label' => 'Contact', 'href' => '/contact#contact-form', 'match' => 'contact'],
     ];
@@ -30,9 +29,9 @@
         </ul>
 
         <div class="hidden items-center gap-5 lg:flex">
-            <a href="tel:+917605890360" class="text-right leading-tight">
-                <span class="block text-xs text-ink-soft">Mon to Sat, 11am to 8pm</span>
-                <span class="block font-semibold text-ink">+91 76058 90360</span>
+            <a href="tel:{{ config('site.phone') }}" class="text-right leading-tight">
+                <span class="block text-xs text-ink-soft">{{ config('site.hours_short') }}</span>
+                <span class="block font-semibold text-ink">{{ config('site.phone_display') }}</span>
             </a>
             <a href="/trademark#trademark-form" class="btn btn-action">Apply now</a>
         </div>
@@ -53,7 +52,7 @@
         </ul>
         <div class="wrap flex flex-col gap-3 pb-6">
             <a href="/trademark#trademark-form" class="btn btn-action btn-lg">Apply now</a>
-            <a href="tel:+917605890360" class="btn btn-line">Call +91 76058 90360</a>
+            <a href="tel:{{ config('site.phone') }}" class="btn btn-line">Call {{ config('site.phone_display') }}</a>
         </div>
     </div>
 </header>

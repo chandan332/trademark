@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
 {
@@ -17,6 +17,7 @@ class UserSeeder extends Seeder
 
         if (empty($email) || empty($password)) {
             $this->command?->warn('Skipped admin user: set ADMIN_EMAIL and ADMIN_PASSWORD in .env, then run php artisan db:seed --class=UserSeeder.');
+
             return;
         }
 

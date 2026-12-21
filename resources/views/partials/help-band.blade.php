@@ -7,7 +7,7 @@
         </div>
         <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
             <a href="/contact#contact-form" class="btn btn-ink">Ask for a free consultation</a>
-            <a href="tel:+917605890360" class="btn btn-line"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> +91 76058 90360</a>
+            <a href="tel:{{ config('site.phone') }}" class="btn btn-line"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> {{ config('site.phone_display') }}</a>
         </div>
     </div>
 </section>

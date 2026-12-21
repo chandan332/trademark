@@ -11,7 +11,7 @@
         <div class="lg:pt-6">
             <h1 class="t-hero max-w-[14ch]">Register your brand as a trademark in India</h1>
             <p class="lede mt-6">
-                We search, file and follow up on your brand name, logo or slogan, so you can put a ™ on it this week. Filing help starts at ₹699.
+                We search, file and follow up on your brand name, logo or slogan, so you can put a ™ on it this week. Filing help starts at {{ config('site.prices.trademark') }}.
             </p>
 
             <div class="mt-10 rounded-xl border border-rule bg-white p-5 sm:p-6">
@@ -31,7 +31,7 @@
             @include('partials.lead-form', [
                 'category' => 'TRADEMARK_REGISTRATION',
                 'service' => 'Trademark registration',
-                'price' => '₹699',
+                'price' => config('site.prices.trademark'),
                 'cta' => 'Start my application',
             ])
             <p class="mt-5 flex items-center justify-center gap-2 text-sm text-ink-soft">
@@ -153,16 +153,12 @@
     </div>
 </section>
 
-{{-- Closing call to action --}}
-<section class="bg-ink">
-    <div class="wrap flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-center md:py-16">
-        <div>
-            <h2 class="t-section text-white">File your trademark before someone else does.</h2>
-            <p class="mt-3 max-w-xl text-white/75">Share three details and we call you back to start your application.</p>
-        </div>
-        <a href="#apply" class="btn btn-action btn-lg shrink-0">Start my application</a>
-    </div>
-</section>
+@include('partials.cta-band', [
+    'title' => 'File your trademark before someone else does.',
+    'text' => 'Share three details and we call you back to start your application.',
+    'href' => '#apply',
+    'label' => 'Start my application',
+])
 @endsection
 
 @section('bodyscript')

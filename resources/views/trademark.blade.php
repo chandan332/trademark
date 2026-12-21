@@ -9,7 +9,7 @@
     'crumb' => 'Trademark registration',
     'lede' => 'Protect your brand name, logo, slogan and business identity with expert trademark filing support in India.',
     'facts' => [
-        'Professional fee' => '₹699',
+        'Professional fee' => config('site.prices.trademark'),
         'Covers' => 'Search, filing and follow-up',
         'Process' => '100% online',
     ],
@@ -41,20 +41,11 @@
             </div>
 
             <h2 class="t-section mt-16">Questions people ask</h2>
-            <div class="faq mt-6">
-                <details>
-                    <summary>How long does trademark registration take in India?</summary>
-                    <p>The process can take several months depending on examination, objections, and the nature of the mark.</p>
-                </details>
-                <details>
-                    <summary>Can I register a logo or brand name?</summary>
-                    <p>Yes, both logos and brand names can be protected through trademark registration when they are distinctive and eligible.</p>
-                </details>
-                <details>
-                    <summary>Do I need a trademark search before filing?</summary>
-                    <p>A trademark search is highly recommended to reduce the risk of conflict and improve your chances of successful registration.</p>
-                </details>
-            </div>
+            @include('partials.faq', ['faqs' => [
+                'How long does trademark registration take in India?' => 'The process can take several months depending on examination, objections, and the nature of the mark.',
+                'Can I register a logo or brand name?' => 'Yes, both logos and brand names can be protected through trademark registration when they are distinctive and eligible.',
+                'Do I need a trademark search before filing?' => 'A trademark search is highly recommended to reduce the risk of conflict and improve your chances of successful registration.',
+            ]])
         </div>
 
         <aside class="order-1 lg:order-2">
@@ -62,7 +53,7 @@
                 @include('partials.lead-form', [
                     'category' => 'TRADEMARK_REGISTRATION',
                     'service' => 'Trademark registration',
-                    'price' => '₹699',
+                    'price' => config('site.prices.trademark'),
                     'cta' => 'Get started',
                 ])
             </div>
@@ -74,38 +65,4 @@
     'title' => 'Need help with your trademark application?',
     'text' => 'Our team can guide you from search to filing and renewal.',
 ])
-@endsection
-
-@section('bodyscript')
-<script type="application/ld+json">
-    {
-        "@@context": "https://schema.org",
-        "@@type": "FAQPage",
-        "mainEntity": [{
-                "@@type": "Question",
-                "name": "How long does trademark registration take in India?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "The process can take several months depending on examination, objections, and the nature of the mark."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Can I register a logo or brand name?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Yes, both logos and brand names can be protected through trademark registration when they are distinctive and eligible."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Do I need a trademark search before filing?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "A trademark search is highly recommended to reduce the risk of conflict and improve your chances of successful registration."
-                }
-            }
-        ]
-    }
-</script>
 @endsection

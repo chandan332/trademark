@@ -4,18 +4,14 @@
 @section('description', 'Read the Trademark Apply terms and conditions before using our trademark registration services in India.')
 
 @section('content')
-@include('partials.service-head', [
-    'title' => 'Terms & Conditions',
-    'lede' => 'Please read these terms carefully before submitting a trademark or copyright service request through Trademarkapply.',
-])
-
-<section>
-    <div class="wrap grid gap-12 py-12 md:grid-cols-[16rem_1fr] md:gap-16 md:py-16">
-        <div>
-            <h2 class="t-sub">Using Our Services Responsibly</h2>
-            <p class="mt-3 text-[0.9375rem] muted">These terms explain how our trademark and copyright support services are provided, how client information is handled, and what to expect when submitting an application request.</p>
-        </div>
-        <article class="legal">
+<x-legal-page
+    title="Terms & Conditions"
+    lede="Please read these terms carefully before submitting a trademark or copyright service request through Trademarkapply."
+    aside-title="Using Our Services Responsibly"
+    aside-text="These terms explain how our trademark and copyright support services are provided, how client information is handled, and what to expect when submitting an application request."
+    help-title="Questions About Our Terms?"
+    help-text="Reach out to our team for guidance before using our services."
+>
             <p>
             Welcome to <strong>Trademarkapply</strong>. By accessing or using our website and services, you agree to the following Terms & Conditions. Please read them carefully before submitting any application.
             </p>
@@ -55,21 +51,6 @@
             <p>
             If you have any questions regarding these Terms & Conditions, please contact us.
             </p>
-            <div class="legal-card">
-            <h3>Trademarkapply</h3>
-            <ul>
-            <li><a href="mailto:info@trademarkapply.in">info@trademarkapply.in</a>
-            </li>
-            <li><a href="tel:+917605890360">+91 7605890360</a>
-            </li>
-            </ul>
-            </div>
-        </article>
-    </div>
-</section>
-
-@include('partials.help-band', [
-    'title' => 'Questions About Our Terms?',
-    'text' => 'Reach out to our team for guidance before using our services.',
-])
+            @include('partials.contact-card')
+</x-legal-page>
 @endsection

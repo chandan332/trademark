@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\LeadRequest;
 use App\Models\Lead;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class AdminController extends Controller
 {
@@ -36,7 +36,7 @@ class AdminController extends Controller
         // Paginated Leads Table
         $leads = Lead::latest()->paginate(10);
 
-        // ADD THIS: Fetch all admin users
+        // Admin users
         $users = User::latest()->get();
 
         return view('admin.dashboard', compact(
@@ -51,35 +51,25 @@ class AdminController extends Controller
     }
 
     // 2. Create Lead Manually
-    public function store(Request $request)
+    public function store(LeadRequest $request)
     {
-        $validated = $request->validate([
-            'name'  => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'state' => 'required|string|max:255',
-        ]);
+        Lead::create($request->validated());
 
-        Lead::create($validated);
         return back()->with('success', 'New lead added successfully!');
     }
 
     // 3. Update Existing Lead
-    public function update(Request $request, Lead $lead)
+    public function update(LeadRequest $request, Lead $lead)
     {
-        $validated = $request->validate([
-            'name'  => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'state' => 'required|string|max:255',
-        ]);
+        $lead->update($request->validated());
 
-        $lead->update($validated);
         return back()->with('success', 'Lead updated successfully!');
     }
 
     public function toggleContactStatus(Lead $lead)
     {
         $lead->update([
-            'is_contacted' => !$lead->is_contacted
+            'is_contacted' => ! $lead->is_contacted,
         ]);
 
         return back()->with('success', 'Lead status updated successfully!');
@@ -89,6 +79,7 @@ class AdminController extends Controller
     public function destroy(Lead $lead)
     {
         $lead->delete();
+
         return back()->with('success', 'Lead deleted successfully!');
     }
 
@@ -96,16 +87,13 @@ class AdminController extends Controller
     public function storeUser(Request $request)
     {
         $validated = $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8',
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => ['required', 'string', Password::defaults()],
         ]);
 
-        User::create([
-            'name'     => $validated['name'],
-            'email'    => $validated['email'],
-            'password' => Hash::make($validated['password']),
-        ]);
+        // The User model's 'hashed' cast hashes the password.
+        User::create($validated);
 
         return back()->with('success', 'New admin user created successfully!');
     }
@@ -119,6 +107,7 @@ class AdminController extends Controller
         }
 
         $user->delete();
+
         return back()->with('success', 'Admin user removed successfully!');
     }
 }

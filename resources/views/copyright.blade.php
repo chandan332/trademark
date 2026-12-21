@@ -9,7 +9,7 @@
     'crumb' => 'Copyright registration',
     'lede' => 'Protect your literary, artistic and creative work with professional copyright registration support in India.',
     'facts' => [
-        'Professional fee' => '₹2,499',
+        'Professional fee' => config('site.prices.copyright'),
         'For' => 'Books, music, art, software and more',
         'Process' => '100% online',
     ],
@@ -53,16 +53,10 @@
             </div>
 
             <h2 class="t-section mt-16">Questions people ask</h2>
-            <div class="faq mt-6">
-                <details>
-                    <summary>What works can be protected by copyright?</summary>
-                    <p>Original literary, artistic, musical, and other creative works may be eligible for copyright protection.</p>
-                </details>
-                <details>
-                    <summary>Is copyright registration mandatory?</summary>
-                    <p>Copyright protection exists automatically for eligible works, but registration can strengthen ownership proof and support enforcement.</p>
-                </details>
-            </div>
+            @include('partials.faq', ['faqs' => [
+                'What works can be protected by copyright?' => 'Original literary, artistic, musical, and other creative works may be eligible for copyright protection.',
+                'Is copyright registration mandatory?' => 'Copyright protection exists automatically for eligible works, but registration can strengthen ownership proof and support enforcement.',
+            ]])
         </div>
 
         <aside class="order-1 lg:order-2">
@@ -70,7 +64,7 @@
                 @include('partials.lead-form', [
                     'category' => 'COPYRIGHT_REGISTRATION',
                     'service' => 'Copyright registration',
-                    'price' => '₹2,499',
+                    'price' => config('site.prices.copyright'),
                     'cta' => 'Get started',
                 ])
             </div>
@@ -82,30 +76,4 @@
     'title' => 'Need help with copyright protection?',
     'text' => 'Get professional support for copyright registration and protect your creative work with confidence.',
 ])
-@endsection
-
-@section('bodyscript')
-<script type="application/ld+json">
-    {
-        "@@context": "https://schema.org",
-        "@@type": "FAQPage",
-        "mainEntity": [{
-                "@@type": "Question",
-                "name": "What works can be protected by copyright?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Original literary, artistic, musical, and other creative works may be eligible for copyright protection."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Is copyright registration mandatory?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Copyright protection exists automatically for eligible works, but registration can strengthen ownership proof and support enforcement."
-                }
-            }
-        ]
-    }
-</script>
 @endsection

@@ -3,7 +3,7 @@
         <div>
             <p class="font-display text-xl font-bold text-white">Trademarkapply</p>
             <p class="mt-3 max-w-xs text-[0.9375rem] leading-relaxed">
-                Help with trademark, copyright and GST registration for businesses across India, from our office in Kolkata.
+                Help with trademark and copyright registration for businesses across India, from our office in Kolkata.
             </p>
             <a href="/trademark#trademark-form" class="btn btn-action mt-6">Start a trademark application</a>
         </div>
@@ -13,7 +13,6 @@
             <ul class="mt-4 space-y-2.5 text-[0.9375rem]">
                 <li><a href="/trademark" class="hover:text-white">Trademark registration</a></li>
                 <li><a href="/copyright" class="hover:text-white">Copyright registration</a></li>
-                <li><a href="/gst-registration" class="hover:text-white">GST registration</a></li>
                 <li><a href="/about" class="hover:text-white">About us</a></li>
                 <li><a href="/contact" class="hover:text-white">Contact</a></li>
             </ul>
@@ -24,19 +23,19 @@
             <ul class="mt-4 space-y-3 text-[0.9375rem]">
                 <li class="flex gap-3">
                     <i class="fa-solid fa-location-dot mt-1 w-4 text-saffron" aria-hidden="true"></i>
-                    <span>8/5 Mominpore Road, Kolkata 700023</span>
+                    <span>{{ config('site.address.street') }}, {{ config('site.address.city') }} {{ config('site.address.postcode') }}</span>
                 </li>
                 <li class="flex gap-3">
                     <i class="fa-solid fa-phone mt-1 w-4 text-saffron" aria-hidden="true"></i>
-                    <a href="tel:+917605890360" class="hover:text-white">+91 76058 90360</a>
+                    <a href="tel:{{ config('site.phone') }}" class="hover:text-white">{{ config('site.phone_display') }}</a>
                 </li>
                 <li class="flex gap-3">
                     <i class="fa-solid fa-envelope mt-1 w-4 text-saffron" aria-hidden="true"></i>
-                    <a href="mailto:info@trademarkapply.in" class="hover:text-white">info@trademarkapply.in</a>
+                    <a href="mailto:{{ config('site.email') }}" class="hover:text-white">{{ config('site.email') }}</a>
                 </li>
                 <li class="flex gap-3">
                     <i class="fa-regular fa-clock mt-1 w-4 text-saffron" aria-hidden="true"></i>
-                    <span>Monday to Saturday, 11:00 AM to 8:00 PM</span>
+                    <span>{{ config('site.hours') }}</span>
                 </li>
             </ul>
         </div>

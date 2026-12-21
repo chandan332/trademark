@@ -4,18 +4,14 @@
 @section('description', 'Read the Trademark Apply privacy policy for how your personal data is collected, used, and protected when you request trademark services online.')
 
 @section('content')
-@include('partials.service-head', [
-    'title' => 'Privacy Policy',
-    'lede' => 'How trademarkapply collects, uses, and protects your personal information when you request trademark services online.',
-])
-
-<section>
-    <div class="wrap grid gap-12 py-12 md:grid-cols-[16rem_1fr] md:gap-16 md:py-16">
-        <div>
-            <h2 class="t-sub">Your Privacy Matters</h2>
-            <p class="mt-3 text-[0.9375rem] muted">We are committed to protecting the personal information you share with us through our website, contact form, and trademark registration service requests.</p>
-        </div>
-        <article class="legal">
+<x-legal-page
+    title="Privacy Policy"
+    lede="How trademarkapply collects, uses, and protects your personal information when you request trademark services online."
+    aside-title="Your Privacy Matters"
+    aside-text="We are committed to protecting the personal information you share with us through our website, contact form, and trademark registration service requests."
+    help-title="Need Help With Your Privacy Questions?"
+    help-text="Contact our team if you need clarification about how your information is handled."
+>
             <p>
             At <strong>Trademarkapply</strong>, we value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use and safeguard the information you share with us through our website.
             </p>
@@ -61,21 +57,6 @@
             <p>
             If you have any questions regarding this Privacy Policy, please contact us.
             </p>
-            <div class="legal-card">
-            <h3>Trademarkapply</h3>
-            <ul>
-            <li><a href="mailto:info@trademarkapply.in">info@trademarkapply.in</a>
-            </li>
-            <li><a href="tel:+917605890360">+91 7605890360</a>
-            </li>
-            </ul>
-            </div>
-        </article>
-    </div>
-</section>
-
-@include('partials.help-band', [
-    'title' => 'Need Help With Your Privacy Questions?',
-    'text' => 'Contact our team if you need clarification about how your information is handled.',
-])
+            @include('partials.contact-card')
+</x-legal-page>
 @endsection

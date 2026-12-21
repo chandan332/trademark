@@ -10,7 +10,7 @@
     <meta name="title" content="Trademark Registration Online in India | Register Brand Name, Logo & Business Name">
     <meta name="description" content="@yield('description', 'Register your brand name, logo, slogan, or business trademark online in India with expert trademark filing, search, objection handling, and renewal services.')">
     <meta name="keywords" content="@yield('keywords', 'trademark registration online india, register trademark, brand name registration, logo registration, trademark filing, trademark search, objection handling, renewal services')">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1')">
     <meta name="author" content="Trademark Apply">
     <meta name="geo.region" content="IN">
     <meta name="geo.country" content="India">
@@ -48,12 +48,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Google Ads / Conversion Tracking -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17374834660"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('site.google_ads_id') }}"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){ dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'AW-17374834660');
+        gtag('config', @js(config('site.google_ads_id')));
     </script>
 
     @yield('headscript')
@@ -73,14 +73,14 @@
 
     <!-- Quick contact -->
     <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
-        <a href="https://wa.me/917605890360" target="_blank" rel="noopener noreferrer nofollow"
+        <a href="{{ config('site.whatsapp') }}" target="_blank" rel="noopener noreferrer nofollow"
             class="flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-ink/20 transition-transform hover:scale-105"
             aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
             <i class="fa-brands fa-whatsapp text-[1.75rem]" aria-hidden="true"></i>
         </a>
-        <a href="tel:+917605890360"
+        <a href="tel:{{ config('site.phone') }}"
             class="flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-full bg-ink text-white ring-2 ring-white shadow-lg shadow-ink/20 transition-transform hover:scale-105"
-            aria-label="Call +91 76058 90360" title="Call us">
+            aria-label="Call {{ config('site.phone_display') }}" title="Call us">
             <i class="fa-solid fa-phone text-lg" aria-hidden="true"></i>
         </a>
     </div>
@@ -96,7 +96,7 @@
       "logo": "{{ Vite::asset('resources/images/logo.jpeg') }}",
       "image": "{{ Vite::asset('resources/images/logo.jpeg') }}",
       "description": "Professional trademark registration, trademark search, objection handling, and renewal services for businesses and individuals in India.",
-      "telephone": "+917605890360",
+      "telephone": "{{ config('site.phone') }}",
       "priceRange": "₹₹",
       "areaServed": {
         "@@type": "Country",
@@ -110,10 +110,10 @@
       ],
       "address": {
         "@@type": "PostalAddress",
-        "streetAddress": "8/5 Mominpore Road",
-        "addressLocality": "Kolkata",
-        "addressRegion": "West Bengal",
-        "postalCode": "700023",
+        "streetAddress": "{{ config('site.address.street') }}",
+        "addressLocality": "{{ config('site.address.city') }}",
+        "addressRegion": "{{ config('site.address.region') }}",
+        "postalCode": "{{ config('site.address.postcode') }}",
         "addressCountry": "IN"
       },
       "sameAs": [
